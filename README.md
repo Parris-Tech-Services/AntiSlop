@@ -43,3 +43,8 @@ Run `npm run --silent suite -- catalogue` or `npm run --silent suite -- scan pat
 ### Run the interactive Control Centre
 
 With Node 22.15+ and Python 3 installed, run `npm run dashboard`, then open http://127.0.0.1:8787 on that same machine. Run `npm run --silent suite -- scan path/to/trusted-draft.md` for four built-in/vendored engines; optional Defluff requires a separate trusted install. The dashboard can read local diagnostics and AutoPatch, and display imported ForgeGrid reports. It never grants patch authority.
+
+
+## Canonical ownership decision — 2 December 2026
+
+The owner approved consolidation into existing systems. [DadLAN Control Centre](https://github.com/Parris-Tech-Services/DadlanControlCentre) owns fleet operations and the consolidated /systems view. AntiSlop owns quality scoring, research and its scan CLI. The existing doctor, AutoPatch and ForgeGrid CLI/report functions remain backwards-compatible producers for DadLAN; do not create another remote-management dashboard here. The local AntiSlop dashboard remains a compatibility viewer, not a canonical fleet control plane. [DadLAN receipt collector and setup](https://github.com/Parris-Tech-Services/DadlanControlCentre/blob/main/docs/ARCHITECTURE.md#explicit-receipt-collector-preferred-to-manual-redirection). ForgeGrid owns scheduling, AutoPatch owns patch approvals; no automatic repairs or service startup. JoshMemory owns existing portfolio records, and JoshHub owns personal navigation. Do not delete working compatibility routes before migration is verified on the actual workstation.

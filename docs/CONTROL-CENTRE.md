@@ -96,3 +96,8 @@ To show ForgeGrid inside the local dashboard, keep configuration outside the rep
 Remaining live gates: bring one authorised ForgeGrid worker online through its owner-managed service; capture/import an actual Windows Doctor report; provide a bounded, redacted Fedora report or raise the explicit importer limit after review; run Mac Doctor on physical macOS; start the existing AutoPatch loopback service if it is meant to be active. No remote computer was modified.
 
 Dislop v1.2.0 emits a JSON object for one document and an array for multiple documents; the adapter normalises both and rejects missing summaries. An empty report is not a clean verdict.
+
+
+## Canonical ownership decision — 2 December 2026
+
+The owner approved consolidation into existing systems. [DadLAN Control Centre](https://github.com/Parris-Tech-Services/DadlanControlCentre) owns fleet operations and the consolidated /systems view. AntiSlop owns quality scoring, research and its scan CLI. The existing doctor, AutoPatch and ForgeGrid CLI/report functions remain backwards-compatible producers for DadLAN; do not create another remote-management dashboard here. The local AntiSlop dashboard remains a compatibility viewer, not a canonical fleet control plane. [DadLAN receipt collector and setup](https://github.com/Parris-Tech-Services/DadlanControlCentre/blob/main/docs/ARCHITECTURE.md#explicit-receipt-collector-preferred-to-manual-redirection). ForgeGrid owns scheduling, AutoPatch owns patch approvals; no automatic repairs or service startup. JoshMemory owns existing portfolio records, and JoshHub owns personal navigation. Do not delete working compatibility routes before migration is verified on the actual workstation.
