@@ -46,7 +46,13 @@ export function scan(target,optional=[]){
           const cmd=entry?process.execPath:'dislop';
           const args=[...(entry?[resolve(entry)]:[]),'check',draft,'--no-llm','--engine','off','--format','json'];
           results.dislop=invoke(cmd,args,{cwd:temp,accepted:[0,1],extraEnv:{HOME:temp,USERPROFILE:temp,DISLOP_CONFIG_DIR:temp,DISLOP_WORKLOG:'0'}});
-          if(results.dislop.status==='observed'&&(!Array.isArray(results.dislop.report)||!results.dislop.report.length))results.dislop={status:'skipped',reason:'No reportable documents'};
+          if(results.dislop.status==='observed'){
+            const raw=results.dislop.report;
+            const docs=Array.isArray(raw)?raw:raw&&typeof raw==='object'?[raw]:[];
+            if(!docs.length)results.dislop={status:'skipped',reason:'No reportable documents'};
+            else if(!docs.every(d=>d&&typeof d==='object'&&d.summary&&typeof d.summary==='object'))results.dislop={status:'error',reason:'Unexpected Dislop report schema'};
+            else results.dislop.report=docs;
+          }
         }finally{rmSync(temp,{recursive:true,force:true});}
       }
     }
