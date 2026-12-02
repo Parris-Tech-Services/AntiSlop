@@ -5,6 +5,7 @@ import {resolve,extname,dirname} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import os from 'node:os';
 import {get} from 'node:http';
+import {forgeGridStatus} from './forgegrid-read.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 export const catalogue=JSON.parse(readFileSync(new URL('../integrations/catalogue.json',import.meta.url),'utf8'));
 const file=p=>resolve(root,p);
@@ -24,6 +25,7 @@ export function scan(target,optional=[]){
   results['slop-index']=st.isDirectory()||prose||extname(p)==='.json'?invoke(process.execPath,[file('tools/slop-index.mjs'),p,'--json'],{accepted:[0,2]}):skip('Unsupported input');
   if(results['slop-index'].exit===2)results['slop-index']={status:'skipped',reason:'No eligible prose or input error; run CLI separately to distinguish'};
   results.bdouble=prose||st.isFile()&&/\.html?$/i.test(p)?invoke(process.execPath,[file('vendor/bdouble/slop-lint.mjs'),p,'--json'],{accepted:[0,1]}):skip('Select one Markdown, text or HTML file for this engine');
+  results.skein=prose?invoke(process.execPath,[file('tools/skein.mjs'),p],{accepted:[0]}):skip('Select a single Markdown or text file');
   const python=process.platform==='win32'?'python':'python3';
   // Upstream display_path uses os.path.relpath; Windows cannot relativise across drives.
   // Run from the selected target's own volume, retaining upstream source byte-for-byte.
@@ -33,6 +35,7 @@ export function scan(target,optional=[]){
   if(results['design-antislop'].report?.scanned===0)results['design-antislop']={status:'skipped',reason:'No eligible design/code/copy files'};
   for(const id of optional){
     if(id==='vale')results.vale=invoke('vale',['--output=JSON',p],{accepted:[0,1]});
+    else if(id==='defluff')results.defluff=prose?invoke('defluff',['lint',p,'--json','--no-project-overlay'],{accepted:[0,1]}):skip('Select a single prose file');
     else if(id==='ruff')results.ruff=invoke('ruff',['check','--output-format=json',p],{accepted:[0,1]});
     else throw Error('Unsupported optional CLI: '+id);
   }
@@ -94,7 +97,8 @@ async function main(argv){
   if(action==='scan'&&arg)return scan(arg,rest);
   if(action==='doctor'&&!arg)return localDoctor();
   if(action==='autopatch'&&!arg)return readAutoPatch();
+  if(action==='forgegrid'&&arg&&rest.length===2)return forgeGridStatus(arg,rest[0],rest[1]);
   if(action==='import'&&arg&&rest.length===1){const p=rest[0];if(statSync(p).size>16*1024*1024)throw Error('Report too large');return importReport(arg,JSON.parse(readFileSync(p,'utf8').replace(/^\uFEFF/,'')));}
-  throw Error('Usage: suite catalogue | scan <trusted-path> [vale] [ruff] | doctor | autopatch | import <provider-id> <report.json>');
+  throw Error('Usage: suite catalogue | scan <trusted-path> [vale] [ruff] [defluff] | doctor | autopatch | forgegrid <https-origin> <cert.pem> <sha256> | import <provider-id> <report.json>');
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){try{const r=await main(process.argv.slice(2));console.log(JSON.stringify(r,null,2));if(r.results&&Object.values(r.results).some(v=>v.status==='error'))process.exitCode=2;}catch(e){console.error(e.message);process.exitCode=2;}}

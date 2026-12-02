@@ -31,16 +31,16 @@
       "name": "Skein anti-slop",
       "url": "https://github.com/SkeinLLC/anti-slop",
       "domain": "writing",
-      "status": "candidate",
-      "description": "MIT; CLI/VS Code, configurable vocabulary and openers."
+      "status": "vendored",
+      "description": "Pinned MIT rule engine; default preset, structural and vocabulary findings."
     },
     {
       "id": "defluff",
       "name": "defluff",
       "url": "https://github.com/ahmedak/defluff",
       "domain": "writing",
-      "status": "candidate",
-      "description": "MIT; deterministic prose analysis and lexical packs."
+      "status": "optional-cli",
+      "description": "Explicit local defluff CLI with project overlay disabled; single prose file."
     },
     {
       "id": "dislop",
@@ -199,8 +199,8 @@
       "name": "ForgeGrid",
       "url": "https://github.com/Parris-Tech-Services/ForgeGrid",
       "domain": "fleet",
-      "status": "handoff",
-      "description": "Compatible node execution manifest for a synthetic smoke job; live submission not yet verified."
+      "status": "read-only-bridge",
+      "description": "Explicit HTTPS origin, trusted certificate and SHA-256 fingerprint; coordinator/worker counts only. No job submission."
     },
     {
       "id": "autopatch",

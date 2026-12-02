@@ -35,6 +35,81 @@
       "file": "vendor/design-antislop/signatures.json",
       "source": "https://github.com/cschuman/design-antislop/blob/310f716183d4d20237566ac51c162bbd4cd1a72d/skills/design-antislop/signatures.json",
       "git_blob": "1f06f555f6819683eedfa163b3d335cdc8332507"
+    },
+    {
+      "file": "vendor/skein/LICENSE",
+      "source": "https://github.com/SkeinLLC/anti-slop/blob/ec5d9696dc715854fb81fe9234d964e5fd8f791c/LICENSE",
+      "git_blob": "0ac16b91dff7c3626cb7f017a921f94ff456e395"
+    },
+    {
+      "file": "vendor/skein/src/cli.ts",
+      "source": "https://github.com/SkeinLLC/anti-slop/blob/ec5d9696dc715854fb81fe9234d964e5fd8f791c/src/cli.ts",
+      "git_blob": "0fed011318fe650ee6e2fd87231aafb184d401b9"
+    },
+    {
+      "file": "vendor/skein/src/engine/config.ts",
+      "source": "https://github.com/SkeinLLC/anti-slop/blob/ec5d9696dc715854fb81fe9234d964e5fd8f791c/src/engine/config.ts",
+      "git_blob": "1fadbcae767eda22ec1af9859dd592f8654a6b0e"
+    },
+    {
+      "file": "vendor/skein/src/engine/defaults.ts",
+      "source": "https://github.com/SkeinLLC/anti-slop/blob/ec5d9696dc715854fb81fe9234d964e5fd8f791c/src/engine/defaults.ts",
+      "git_blob": "1a1672139bb6db51be887b97db6161aaefadb8ee"
+    },
+    {
+      "file": "vendor/skein/src/engine/engine.ts",
+      "source": "https://github.com/SkeinLLC/anti-slop/blob/ec5d9696dc715854fb81fe9234d964e5fd8f791c/src/engine/engine.ts",
+      "git_blob": "09f2b26058b3b294c9d1e5043585257216c4d404"
+    },
+    {
+      "file": "vendor/skein/src/engine/index.ts",
+      "source": "https://github.com/SkeinLLC/anti-slop/blob/ec5d9696dc715854fb81fe9234d964e5fd8f791c/src/engine/index.ts",
+      "git_blob": "cafaf5b7c06eea46f6fcdd669a4b5c6f0f83fd06"
+    },
+    {
+      "file": "vendor/skein/src/engine/presets.ts",
+      "source": "https://github.com/SkeinLLC/anti-slop/blob/ec5d9696dc715854fb81fe9234d964e5fd8f791c/src/engine/presets.ts",
+      "git_blob": "658681ef8a10e0291a4faab1e00382f893062d61"
+    },
+    {
+      "file": "vendor/skein/src/engine/tokenize.ts",
+      "source": "https://github.com/SkeinLLC/anti-slop/blob/ec5d9696dc715854fb81fe9234d964e5fd8f791c/src/engine/tokenize.ts",
+      "git_blob": "79b9bf933a90ff56b48c536858156a0745c97141"
+    },
+    {
+      "file": "vendor/skein/src/engine/types.ts",
+      "source": "https://github.com/SkeinLLC/anti-slop/blob/ec5d9696dc715854fb81fe9234d964e5fd8f791c/src/engine/types.ts",
+      "git_blob": "3ff9a59c771eef17bfffb7efeb05edf410fef4f5"
+    },
+    {
+      "file": "vendor/skein/src/engine/yaml-mini.ts",
+      "source": "https://github.com/SkeinLLC/anti-slop/blob/ec5d9696dc715854fb81fe9234d964e5fd8f791c/src/engine/yaml-mini.ts",
+      "git_blob": "348c6669fc21897029ce29d82a27358ea6846974"
+    },
+    {
+      "file": "vendor/skein/src/rules/index.ts",
+      "source": "https://github.com/SkeinLLC/anti-slop/blob/ec5d9696dc715854fb81fe9234d964e5fd8f791c/src/rules/index.ts",
+      "git_blob": "925a4464c08d7a3e2484eb552980f3c34966b026"
+    },
+    {
+      "file": "vendor/skein/src/rules/patterns.ts",
+      "source": "https://github.com/SkeinLLC/anti-slop/blob/ec5d9696dc715854fb81fe9234d964e5fd8f791c/src/rules/patterns.ts",
+      "git_blob": "1f4959682d36c304fc804236b8f0860e0d81c6f4"
+    },
+    {
+      "file": "vendor/skein/src/rules/punctuation.ts",
+      "source": "https://github.com/SkeinLLC/anti-slop/blob/ec5d9696dc715854fb81fe9234d964e5fd8f791c/src/rules/punctuation.ts",
+      "git_blob": "1f59bcf826085fbef2623e020377276b6e1cbbaa"
+    },
+    {
+      "file": "vendor/skein/src/rules/structure.ts",
+      "source": "https://github.com/SkeinLLC/anti-slop/blob/ec5d9696dc715854fb81fe9234d964e5fd8f791c/src/rules/structure.ts",
+      "git_blob": "a51a7c31541814c411219af4eb77f54a753ca6db"
+    },
+    {
+      "file": "vendor/skein/src/rules/vocabulary.ts",
+      "source": "https://github.com/SkeinLLC/anti-slop/blob/ec5d9696dc715854fb81fe9234d964e5fd8f791c/src/rules/vocabulary.ts",
+      "git_blob": "aeb156348809d8a70e9aab56d48a2cf426279b51"
     }
   ],
   "policy": "Exact upstream source and notices. Do not execute installer scripts or auto-update. Review dependencies, licences and behaviour before expanding."

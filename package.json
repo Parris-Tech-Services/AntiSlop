@@ -4,12 +4,13 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.15"
   },
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "slop": "node tools/slop-index.mjs",
     "slop:check": "node tools/slop-index.mjs --check",
-    "suite": "node tools/suite.mjs"
+    "suite": "node tools/suite.mjs",
+    "dashboard": "node tools/serve.mjs"
   }
 }

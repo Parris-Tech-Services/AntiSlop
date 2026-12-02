@@ -61,3 +61,15 @@ See [catalogue](../integrations/catalogue.json) and [vendored source manifest](.
 - [AutoPatch shared contract](https://github.com/Parris-Tech-Services/autopatch-windows/blob/bb9ceac312780ae496d84db84ea2ac4e8a2faa96/device_status.py) and [loopback server](https://github.com/Parris-Tech-Services/autopatch-windows/blob/bb9ceac312780ae496d84db84ea2ac4e8a2faa96/server.py). The summary is unverified and never grants patch permission; a declining pending count is not proof of CVE remediation.
 
 Windows compatibility: the upstream design scanner uses os.path.relpath without handling different drive letters in display_path. The adapter sets its working directory to the selected target volume and reports that base for relative findings, keeping vendor blobs intact. UTF-8 and isolated Python mode are explicit. Cross-platform CI is the verification gate.
+
+## Local dashboard and explicit fleet connection (2 Dec)
+
+Run `npm run dashboard` and open http://127.0.0.1:8787. The local server is loopback-only, GET-only, rejects cross-origin requests, requires an explicit header for local probes and has no shell/repair endpoints. Import files locally in the browser, clear them, and filter tools. Offline HTML viewing still works. Reports are memory-only, not persisted. Browser tests exercise actual upload, search, local diagnostic button, clear, error, injection and mobile width.
+
+Skein's MIT engine and licence are pinned at ec5d969; source hashes are checked, and Node's TypeScript transformation compiles into a disposable directory. Defluff is an opt-in installed executable (upstream 0.1.2 reviewed; install in a trusted isolated environment, no automatic installation); its project overlay is disabled. Dislop and other candidates still require full dependency/licence/safety review.
+
+For ForgeGrid, run on an authorised machine that can reach the coordinator:
+```sh
+npm run suite -- forgegrid https://COORDINATOR:8080 /private/path/coordinator-public-cert.pem SHA256_FINGERPRINT
+```
+Use the existing coordinator's independently obtained certificate fingerprint (64 hex characters) and public certificate only; never copy its private key. This verifies TLS with the supplied certificate and exact pin, checks the coordinator-reported fingerprint, reads only status and workers, and emits aggregate worker counts. No jobs, logs or mutations. No default fleet addresses. If the certificate or API differs, it fails closed. Live host verification still requires access to your network. macOS and Windows physical-device evidence remains unverified. No private reports committed.
