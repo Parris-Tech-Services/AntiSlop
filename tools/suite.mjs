@@ -102,10 +102,12 @@ export function importReport(id,data){
   }
   return {schema_version:1,kind:'provider-import',generated:now(),provider:id,summary,limitations:['Local user-supplied report; authenticity, freshness and completeness not verified. Raw logs and device identifiers not copied. Providers without typed parsers expose only a generic receipt, not parsed diagnostics.']};
 }
-// Fixed loopback GET only. No redirects, user-supplied hosts, POST, cookies or credentials.
-export function readAutoPatch(){
+// Fixed-path loopback GET only. No redirects, remote hosts, POST, cookies or credentials.
+export function readAutoPatch(endpoint='http://127.0.0.1:8765/status.json'){
+  const url=new URL(endpoint);
+  if(url.protocol!=='http:'||url.hostname!=='127.0.0.1'||url.username||url.password||url.pathname!=='/status.json'||url.search||url.hash)throw Error('AutoPatch endpoint must be the loopback status URL');
   return new Promise((resolve,reject)=>{
-    const request=get('http://127.0.0.1:8765/status.json',{headers:{Accept:'application/json'},agent:false},res=>{
+    const request=get(url,{headers:{Accept:'application/json'},agent:false},res=>{
       if(res.statusCode!==200){res.resume();reject(Error('AutoPatch status not available'));return;}
       const chunks=[];let size=0;res.on('data',chunk=>{size+=chunk.length;if(size>2*1024*1024){request.destroy(Error('AutoPatch status too large'));return;}chunks.push(chunk);});
       res.on('error',reject);res.on('end',()=>{try{resolve(importReport('autopatch',JSON.parse(Buffer.concat(chunks).toString('utf8'))));}catch(e){reject(e);}});
