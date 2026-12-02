@@ -129,6 +129,12 @@ This record supersedes the earlier worker-count, importer-limit, AutoPatch and u
 - This confirms no existing live Windows Doctor report is available to ingest from the connected fleet. Creating one would require deploying or running the Doctor remotely, which is outside the authorised scope. Next action: run/export Windows Doctor locally on an authorised Windows computer and provide its generated report through the existing private receipt path.
 - No endpoint settings, software, or files were changed by this check. No endpoint names, IDs, or raw reports are recorded here.
 
+### Local VirtualBox Windows guest recovery — 2 December 2026
+
+- The local Windows 10 1903 guest's VirtualBox log recorded `WINLOGON_FATAL_ERROR` (`0xC000021A`) with error status `0xC0000263`. Microsoft's bug-check reference defines parameter 2 as the error code; Microsoft's NTSTATUS table maps `0xC0000263` to `STATUS_DRIVER_ENTRYPOINT_NOT_FOUND`. This points to a missing driver entry point, but the log does not identify a specific driver or module. See [Microsoft bug-check guidance](https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xc000021a--winlogin-fatal-error) and [NTSTATUS values](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-erref/596a1078-e883-4972-9bbc-49e60bebca55).
+- A pre-recovery disk snapshot was taken. The guest did not shut down after an ACPI power-button request; a forced reset of this local VM then returned it to the Windows desktop. The existing session appeared after one Enter key without credential entry. No account or automatic-logon setting was changed, and no remote computer was touched.
+- This verifies the guest can boot again, not the original crash's root cause. No Windows Doctor report, Event Viewer export or minidump has been collected. Next action: run/export the Doctor from the recovered guest and inspect the corresponding System log/minidump before attributing the underlying cause.
+
 ### Shared search service follow-up — 2 December 2026
 
 - Found the existing `forgegrid-searxng` container stopped. Its existing host port mapping is loopback-only (`127.0.0.1:8888`); started the existing container without changing its configuration or installing software.
