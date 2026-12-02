@@ -11,7 +11,7 @@ Are the words *lamp*, *lighter* or *lamplighter* commonly listed as AI slop word
 Not in anything found. None of the published slop word lists or studies reviewed name any of the three. A closely related cluster of light-themed fiction vocabulary is very well documented, though, and *lamplighter* fits its pattern.
 
 - **Documented:** *lighthouse*, *keeper*, *light*, and the names *Elias*, *Mara*, *Elara* are heavily overrepresented in LLM-written fiction.
-- **Not documented:** *lamp*, *lighter*, *lamplighter*. No evidence either way in the sources below.
+- **Not documented:** *lamp*, *lighter*, *lamplighter*. No measured rates for these terms were found in the reviewed sources; none is in Cornell Table 4.
 - **Inference (unverified):** *lamplighter* is a nostalgic, old-world keeper-of-light profession, so it sits in the same family as *lighthouse keeper*. That is a reasoned guess, not a measured result.
 - *Lamp* and *lighter* are ordinary everyday words (*lighter* is also a plain comparative adjective). There is no reason to expect them to be tells on their own.
 
@@ -24,10 +24,10 @@ Hamilton and Mimno (Cornell), "Elias in the Lighthouse, Again? Diagnosing Low Di
 - Core names: Elias (~26.5% of stories), Mara (~16.7%), Elara (~13.1%).
 - Core professions: keeper (~48.1%), plus clockmaker, baker, fisherman, librarian, mayor, conductor.
 - Core location: lighthouse (~51.2%).
-- Lighthouse + Elias + keeper together appear in roughly two thirds (66.6%) of stories.
+- Lighthouse, Elias and keeper appear in some combination in 66.6% of stories (not necessarily all three together; section 3).
 - The word "light" itself appears in 16,784 of the 20,000 stories, averaging about 3.2 uses per story.
 - The paper's sample story has the keeper climbing to the "lantern room", i.e. adjacent light-tending imagery.
-- These words are rare in published literature and in pretraining text. The authors point to preference and post-training data as the likely cause. "Elias" is about 900 times more frequent in the generated stories than in a published-fiction corpus.
+- These words are rare in published literature and in pretraining text. The authors investigate post-training preferences and alignment as possible contributors; the causal mechanism remains unresolved. "Elias" is about 900 times more frequent in the generated stories than in a published-fiction corpus.
 
 ## Context: general slop word lists (non-fiction)
 
@@ -46,7 +46,7 @@ Commonly cited tells in business and academic prose, distinct from the fiction c
 
 ## Relevance to the Lantern Road profile
 
-`profiles/lantern-road.json` already watches the names Elara, Elias and Thorne, which matches the Cornell findings. Gaps against the research (candidates only, not applied here):
+`profiles/lantern-road.json` already watches the names Elara, Elias and Thorne, of which Elara and Elias match the Cornell core list; Thorne is a local watchlist choice, not a Cornell core finding. Gaps against the research (candidates only, not applied here):
 
 - Name: **Mara** (~16.7% of generated stories) is not on the watchlist.
 - Setting/profession: **lighthouse** and **keeper** are not covered, and the profile has no setting or profession category.
@@ -64,3 +64,7 @@ Commonly cited tells in business and academic prose, distinct from the fiction c
 - Overused AI words list (Substack): https://ruben.substack.com/p/delve
 - StoryScope (Russell et al.): https://arxiv.org/pdf/2604.03136
 - Hackaday, "Testing Oneself For AI Slop": https://hackaday.com/?p=1240363
+
+## Follow-up, 2 December 2026
+
+The full review and evidence-backed candidate register are in [AI slop research and gaps](2026-12-02-ai-slop-gap-audit.md) and [candidate vocabulary](candidate-vocabulary.json). Cornell Table 4 also includes Mira as a secondary name, not a reason to rename established canon. No production scoring rules were changed.

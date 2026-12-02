@@ -29,6 +29,8 @@ The index is weighted hits per 1,000 words, not a bounded percentage. Review the
 - [Provenance and earlier evidence](docs/PROVENANCE.md)
 - [Lantern Road profile reference](profiles/lantern-road.json)
 - [Roadmap and acceptance criteria](ROADMAP.md)
+- [December 2026 research and gap audit](research/2026-12-02-ai-slop-gap-audit.md)
+- [Research-only candidate vocabulary](research/candidate-vocabulary.json)
 
 ## Status
 

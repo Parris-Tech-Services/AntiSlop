@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-02",
+  "status": "research-only; not loaded by CLI; no automatic penalties",
+  "fiction": {
+    "source": "https://aclanthology.org/2026.emnlp-main.2013/",
+    "table": "Appendix B Table 4",
+    "sample_stories": 20000,
+    "scope": "Five minimally constrained story prompts; four April 2026 model endpoints; counts of extracted token hits in study, not universal odds or proof of poor quality.",
+    "core": {
+      "names": {
+        "elias": 5294,
+        "mara": 3345,
+        "elara": 2627
+      },
+      "professions": {
+        "keeper": 9609,
+        "baker": 1325,
+        "mayor": 975,
+        "clockmaker": 958,
+        "fisherman": 673,
+        "librarian": 592,
+        "conductor": 389
+      },
+      "locations": {
+        "lighthouse": 10233
+      }
+    },
+    "additional": {
+      "names": {
+        "marcus": 1822,
+        "thomas": 1263,
+        "lila": 1262,
+        "clara": 1260,
+        "sarah": 685,
+        "maya": 633,
+        "elian": 420,
+        "mira": 418
+      },
+      "professions": {
+        "guard": 1454,
+        "captain": 1417,
+        "guardian": 1037,
+        "sailor": 514,
+        "jeweler": 383,
+        "priest": 352,
+        "owner": 287,
+        "collector": 281,
+        "blacksmith": 247,
+        "miller": 244,
+        "elder": 201,
+        "doctor": 198,
+        "restorer": 193,
+        "cartographer": 155,
+        "archivist": 151,
+        "caretaker": 143,
+        "apprentice": 126,
+        "shopkeeper": 123,
+        "teacher": 122,
+        "postman": 101,
+        "apothecary": 100,
+        "curator": 94,
+        "mapmaker": 93,
+        "watchmaker": 86,
+        "weaver": 84,
+        "historian": 80,
+        "innkeeper": 80,
+        "scholar": 80,
+        "clerk": 73,
+        "hermit": 64,
+        "farmer": 64,
+        "custodian": 61,
+        "engineer": 47,
+        "lawyer": 45,
+        "stationmaster": 44,
+        "scientist": 35,
+        "mender": 32,
+        "healer": 27,
+        "scavenger": 21,
+        "proprietor": 17
+      },
+      "locations": {
+        "village": 4155,
+        "attic": 1978
+      }
+    },
+    "core_count": 11,
+    "additional_count": 50,
+    "canon_policy": "Use new generated entities or scene/corpus frequencies; exempt existing approved names and literal domain terms. Additional tier is exploration only, no per-word human baseline established here.",
+    "light_theme": {
+      "stories_containing_light": 16784,
+      "light_occurrences_per_story": 3.2,
+      "unmeasured_candidates": [
+        "lamp",
+        "lighter",
+        "lamplighter",
+        "lantern",
+        "lamplighters",
+        "lamplighting",
+        "lamp-lighter"
+      ],
+      "policy": "No default penalty; study does not supply their rates. Compare matched genre corpora and senses; lantern room is an example not a frequency result."
+    }
+  },
+  "academic": {
+    "source": "https://arxiv.org/html/2412.11385v1#A1",
+    "published": "https://aclanthology.org/2025.coling-main.426/",
+    "scope": "scientific abstracts; Appendix A of preprint",
+    "focal_words": [
+      "delves",
+      "delved",
+      "delving",
+      "showcasing",
+      "delve",
+      "boasts",
+      "underscores",
+      "comprehending",
+      "intricacies",
+      "surpassing",
+      "intricate",
+      "underscoring",
+      "garnered",
+      "showcases",
+      "emphasizing",
+      "underscore",
+      "realm",
+      "surpasses",
+      "groundbreaking",
+      "advancements",
+      "aligns"
+    ],
+    "missing_from_current_word_list": [
+      "delved",
+      "boasts",
+      "comprehending",
+      "intricacies",
+      "surpassing",
+      "garnered",
+      "emphasizing",
+      "surpasses",
+      "groundbreaking",
+      "advancements",
+      "aligns"
+    ],
+    "policy": "Advisory scientific register candidates; don't treat ordinary scientific usage as low quality."
+  },
+  "phrase_candidates": {
+    "source": "https://eqbench.com/slop-score.html",
+    "examples": [
+      "voice barely audible",
+      "dust motes danced",
+      "something else entirely",
+      "air hung thick"
+    ],
+    "policy": "External benchmark examples; validate licence, effect sizes, corpus and genre before importing or weighting."
+  },
+  "unvalidated_editorial_candidates": {
+    "patterns": [
+      "quiet resolve",
+      "ancient secret",
+      "forgotten memory",
+      "glowing artifact",
+      "the weight of",
+      "a future worth fighting for",
+      "the real question is",
+      "it depends on your goals",
+      "in today's fast-paced world",
+      "whether you're a beginner or an expert"
+    ],
+    "policy": "Illustrative test hypotheses, not empirical findings. Require matched corpus measurement."
+  }
+}
