@@ -11,7 +11,7 @@ export async function runSkein(text){
     writeFileSync(join(dir,'package.json'),'{"type":"module"}');
     for(const sub of ['engine','rules']){
       mkdirSync(join(dir,sub));for(const name of readdirSync(join(source,sub)).filter(n=>n.endsWith('.ts'))){
-        writeFileSync(join(dir,sub,name.replace(/\.ts$/,'.js')),stripTypeScriptTypes(readFileSync(join(source,sub,name),'utf8'),{mode:'transform'}));
+        writeFileSync(join(dir,sub,name.replace(/\.ts$/,'.js')),stripTypeScriptTypes(readFileSync(join(source,sub,name),'utf8'),{mode:'strip'}));
       }
     }
     const {lint}=await import(pathToFileURL(join(dir,'engine/engine.js')).href);

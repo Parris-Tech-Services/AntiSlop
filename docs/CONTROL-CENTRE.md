@@ -68,7 +68,7 @@ Run `npm run dashboard` and open http://127.0.0.1:8787. The local server is loop
 
 Skein's MIT engine and licence are pinned at ec5d969; source hashes are checked, and Node's TypeScript transformation compiles into a disposable directory. Defluff is an opt-in installed executable (upstream 0.1.2 reviewed; install in a trusted isolated environment, no automatic installation); its project overlay is disabled. Dislop and other candidates still require full dependency/licence/safety review.
 
-For ForgeGrid, run on an authorised machine that can reach the coordinator:
+For an unauthenticated test coordinator, run on an authorised machine that can reach it:
 ```sh
 npm run --silent suite -- forgegrid https://COORDINATOR:8080 /private/path/coordinator-public-cert.pem SHA256_FINGERPRINT
 ```
@@ -80,6 +80,19 @@ The bridge regression tests use temporary synthetic HTTPS and HTTP servers, with
 
 Use a separate trusted checkout of dislop-ai/dislop at b89340f1489ea2e53fa3391176068e2f7287bfcc (Apache-2.0). Set ANTISLOP_DISLOP_ENTRY to the absolute path of its bin/dislop.mjs, then run `npm run --silent suite -- scan draft.md dislop`. No LLM, no worklog; a bounded temporary copy of the draft is used, not the project tree. The upstream package is not bundled; CI exercises its pinned source. This is not an OS sandbox: only run trusted installed tools. The source registry is integrations/external-sources.json. Other research/model/agent plugins are not installed automatically.
 
-To show ForgeGrid inside the local dashboard, copy integrations/forgegrid.example.json to a private directory outside the repository, fill in your actual coordinator origin, public certificate path and independently verified SHA-256 fingerprint. Start `node tools/serve.mjs 8787 /private/path/config.json` and click **Read ForgeGrid status**. The browser cannot supply a host or certificate. The app returns aggregate counts only; a missing config or inaccessible service is unavailable, not healthy. Do not expose this server via a tunnel or public deployment.
+To show ForgeGrid inside the local dashboard, keep configuration outside the repository. Provide the HTTPS origin, a trusted public certificate, its independently verified SHA-256 fingerprint, and optionally `adminTokenFile` pointing to the coordinator's private `dashboard-login.txt`. The bridge reads the password from that file at startup and uses Basic authentication only over the pinned TLS connection. Do not copy the token into this repository or expose the loopback dashboard via a tunnel or public deployment. The app returns aggregate worker counts only; a missing config or inaccessible service is unavailable, not healthy.
+
+## Live verification record — 2 December 2026
+
+- Action1: authenticated with the existing local credential file; one organisation and 19 endpoints returned. The inventory reported 2 Connected, 17 Disconnected, across 17 Windows and 2 Mac endpoints. This was read-only inventory; no endpoint script was run.
+- ForgeGrid: coordinator and AgentBridge started from existing user services and listened on ports 8080 and 9091. The AntiSlop bridge verified the coordinator certificate pin and authenticated API reads. It returned 12 workers, 0 online and 12 offline. Worker records were last seen in September 2026; no worker process was active locally. A distributed job was not submitted.
+- AutoPatch: live loopback request to `127.0.0.1:8765/status.json` returned `ECONNREFUSED`; fixture bridge tests pass.
+- Fedora Crash Doctor: a local quick scan completed (schema v1, 1 critical, 4 warnings, 5 info). Its raw report was 20 MiB and contains private host evidence; the suite importer rejected it above its 16 MiB safety limit. A compact schema fixture is covered by tests. Do not commit the raw report.
+- Windows Doctor: schema v1/v2 fixture tests pass. No actual Windows Doctor export was available locally.
+- Mac Doctor: basic local baseline is Linux-only here; no physical Mac scan was run. Windows/macOS diagnostic coverage remains unverified.
+- Automated browser workflow on the preceding commit passed in Chromium, Firefox and WebKit. Local Playwright passed Chromium and Firefox at 390px and 1280px; WebKit could not launch on Fedora because Playwright's Ubuntu build requires older ICU/WOFF2/JPEG/WebP/FFI libraries. Rerun CI after this change.
+- Full Node suite: 20/20 pass after changing Skein TypeScript stripping to Node's supported `mode: strip`.
+
+Remaining live gates: bring one authorised ForgeGrid worker online through its owner-managed service; capture/import an actual Windows Doctor report; provide a bounded, redacted Fedora report or raise the explicit importer limit after review; run Mac Doctor on physical macOS; start the existing AutoPatch loopback service if it is meant to be active. No remote computer was modified.
 
 Dislop v1.2.0 emits a JSON object for one document and an array for multiple documents; the adapter normalises both and rejects missing summaries. An empty report is not a clean verdict.

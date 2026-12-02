@@ -34,11 +34,11 @@ The index is weighted hits per 1,000 words, not a bounded percentage. Review the
 
 ## Status
 
-First CLI foundation. General prose, pattern overrides, opt-in waivers, repeated phrases, corpus boilerplate and threshold checks are implemented. The name checker, semantic originality, code/UI quality, portfolio dashboard, browser app and cross-repo rollout are planned, not implemented. No external service or text upload is needed to run the CLI.
+The CLI, local Control Centre, four built-in or vendored engines, typed report imports, and opt-in local provider reads are implemented. Research validation, several catalogue integrations, semantic originality, and cross-platform live diagnostics remain in progress. Scores are editorial signals, not authorship detection.
 
 ## Control Centre
 
-Run `npm run --silent suite -- catalogue` or `npm run --silent suite -- scan path/to/trusted-file.md`. Open [local dashboard](dashboard/index.html) from your checkout and load a JSON report. [Integration guide, safety boundaries and status](docs/CONTROL-CENTRE.md). The original Slop Index remains unchanged; two pinned open-source engines are now available. ForgeGrid and AutoPatch are handoffs, not live connected services.
+Run `npm run --silent suite -- catalogue` or `npm run --silent suite -- scan path/to/trusted-file.md`. Open [local dashboard](dashboard/index.html) from your checkout and load a JSON report. [Integration guide, safety boundaries and status](docs/CONTROL-CENTRE.md) records live checks and remaining gates.
 
 ### Run the interactive Control Centre
 

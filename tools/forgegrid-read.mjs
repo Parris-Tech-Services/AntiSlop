@@ -1,6 +1,7 @@
 // Read-only, explicit coordinator URL and independently obtained public certificate.
 import {get} from 'node:https';
 import {X509Certificate} from 'node:crypto';
+import {Buffer} from 'node:buffer';
 import {readFileSync} from 'node:fs';
 const fp=c=>c.fingerprint256.replaceAll(':','').toLowerCase();
 export function validateForgeGridConfig(url,pem,expected){
@@ -13,17 +14,20 @@ export function validateForgeGridConfig(url,pem,expected){
 }
 function read(config,path){
   return new Promise((resolve,reject)=>{
+    const headers={Accept:'application/json'};
+    if(config.adminToken)headers.Authorization='Basic '+Buffer.from('admin:'+config.adminToken).toString('base64');
     const r=get(config.origin+path,{ca:config.pem,rejectUnauthorized:true,checkServerIdentity:(_host,cert)=>{
       if(fp(new X509Certificate(cert.raw))!==config.expected)return Error('Coordinator certificate mismatch');
-    },agent:false,headers:{Accept:'application/json'}},res=>{
+    },agent:false,headers},res=>{
       if(res.statusCode!==200){res.resume();reject(Error('Coordinator returned HTTP '+res.statusCode));return;}
       let size=0;const chunks=[];res.on('data',c=>{size+=c.length;if(size>2*1024*1024){r.destroy(Error('Coordinator response too large'));return;}chunks.push(c);});
       res.on('error',reject);res.on('end',()=>{try{resolve(JSON.parse(Buffer.concat(chunks).toString('utf8')));}catch{reject(Error('Invalid coordinator JSON'));}});
     });const deadline=setTimeout(()=>r.destroy(Error('Coordinator timeout')),5000);r.on('close',()=>clearTimeout(deadline));r.on('error',reject);
   });
 }
-export async function forgeGridStatus(url,certFile,expected){
+export async function forgeGridStatus(url,certFile,expected,adminToken){
   const config=validateForgeGridConfig(url,readFileSync(certFile),expected);
+  if(adminToken!==undefined){if(typeof adminToken!=='string'||adminToken.length<16||adminToken.length>512)throw Error('Invalid local ForgeGrid admin token');config.adminToken=adminToken;}
   const status=await read(config,'/api/coordinator/status');
   if(status?.fingerprint?.toLowerCase()!==config.expected)throw Error('Coordinator status fingerprint mismatch');
   const workers=await read(config,'/api/workers');

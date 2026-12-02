@@ -24,6 +24,11 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
     const path=resolve(process.argv[3]);cfg=JSON.parse(readFileSync(path,'utf8'));
     if(!cfg.forgegrid||typeof cfg.forgegrid.origin!=='string'||typeof cfg.forgegrid.certificate!=='string'||typeof cfg.forgegrid.fingerprint!=='string')throw Error('Invalid private ForgeGrid config');
     cfg.forgegrid.certificate=resolve(dirname(path),cfg.forgegrid.certificate);
+    if(cfg.forgegrid.adminTokenFile){
+      const login=readFileSync(resolve(dirname(path),cfg.forgegrid.adminTokenFile),'utf8');
+      cfg.forgegrid.adminToken=login.match(/^Password:\s*(.+)$/m)?.[1]?.trim();
+      if(!cfg.forgegrid.adminToken)throw Error('ForgeGrid login file has no password field');
+    }
   }
-  const s=createDashboard(cfg?{forgegrid:()=>forgeGridStatus(cfg.forgegrid.origin,cfg.forgegrid.certificate,cfg.forgegrid.fingerprint)}:{});s.listen(port,'127.0.0.1',()=>console.log('http://127.0.0.1:'+s.address().port));
+  const s=createDashboard(cfg?{forgegrid:()=>forgeGridStatus(cfg.forgegrid.origin,cfg.forgegrid.certificate,cfg.forgegrid.fingerprint,cfg.forgegrid.adminToken)}:{});s.listen(port,'127.0.0.1',()=>console.log('http://127.0.0.1:'+s.address().port));
 }
