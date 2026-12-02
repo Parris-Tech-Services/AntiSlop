@@ -157,9 +157,10 @@ The existing [integration catalogue](../integrations/catalogue.json) now records
 
 ### Portfolio advisory expansion — 2 December 2026
 
-The pinned, advisory-only workflow now has passing pilots on Campaign Copilot, DadLAN Control Centre, JoshMemory, the bounded two-document ResearchAtlas integration, Fedora Crash Doctor and AutoPatch. The latest two README-only pilots are:
+The pinned, advisory-only workflow now has passing pilots on Campaign Copilot, DadLAN Control Centre, JoshMemory, the bounded two-document ResearchAtlas integration, Fedora Crash Doctor, AutoPatch and Action1. The latest three README-only pilots are:
 
 - Fedora Doctor PR #9 merged as `d6a3f64011c4ee3733fd16efc06dd4b54c0e889d`. The shared advisory read only the public README; the workflow passed. The full local suite passed 231 tests with Qt offscreen and the CI `shell-and-python` check passed. No report or device evidence was targeted.
 - AutoPatch PR #22 merged as `b0ce894e4bdb27d28e82710bfdcf343139df63ab`. The advisory read only the public README and passed. Local unit tests passed 142 tests; Fedora and Windows CI builds/tests/smokes, the read-only Cloudflare check, CodeQL Python/JavaScript and the informational elevation smoke all passed. No device setting, patch, or release was changed.
+- Action1 PR #3 merged as `a60a84f8a55b4722b35d91a62e0127e4a21eb945`. The advisory read only the public README and passed; six Fedora client unit tests passed locally, and the existing Windows PowerShell validation/safety workflow passed. The advisory has no Action1 credential or endpoint-data access.
 
 Both repositories call AntiSlop's pinned reusable workflow at `626f6afbc9d0dbf426ff7fc7509b400959a4c05b`; the reusable job runs the pinned engine at `7604a73fef2b3db93d45db4c57e88cff25610183`, uses `contents: read`, and emits aggregate-only results. Project-specific README targets prevent diagnostic reports from entering the workflow. Further opt-ins and a per-project ratchet remain open roadmap items.
