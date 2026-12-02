@@ -22,6 +22,8 @@ try:
                     page.get_by_label("Search tools").fill("")
                     page.get_by_role("button",name="Check this computer").click()
                     expect(page.locator("#status")).to_contain_text("local-doctor")
+                    page.get_by_role("button",name="Read ForgeGrid status").click()
+                    expect(page.locator("#status")).to_contain_text("Provider unavailable")
                     report={"schema_version":1,"kind":"provider-import","provider":"fixture","summary":{"status":"unverified-import","counts":{"warning":2},"payload":"<img src=x onerror=alert(1)>"}}
                     page.locator("#upload").set_input_files({"name":"fixture.json","mimeType":"application/json","buffer":json.dumps(report).encode()})
                     expect(page.locator("#status")).to_contain_text("Local file")

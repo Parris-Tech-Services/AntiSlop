@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "notes": "Exact reviewed upstream references, not bundled executables except vendor sources. No automatic installs on user devices.",
+  "sources": [
+    {
+      "id": "defluff",
+      "repo": "https://github.com/ahmedak/defluff",
+      "commit": "67c0ef388bf688194ab0667275d4898b4222e7d3",
+      "version": "0.1.2",
+      "license": "MIT",
+      "installation": "explicit isolated pip install defluff==0.1.2",
+      "mode": "lint --json --no-project-overlay"
+    },
+    {
+      "id": "dislop",
+      "repo": "https://github.com/dislop-ai/dislop",
+      "commit": "b89340f1489ea2e53fa3391176068e2f7287bfcc",
+      "license": "Apache-2.0",
+      "installation": "separate reviewed checkout, ANTISLOP_DISLOP_ENTRY points to absolute bin/dislop.mjs",
+      "mode": "check --no-llm --engine off --format json; temporary directory and no worklog"
+    },
+    {
+      "id": "slop-forensics",
+      "repo": "https://github.com/sam-paech/slop-forensics",
+      "commit": "c313f042620f027d49101da3256bd306b628071a",
+      "license": "MIT",
+      "mode": "research reference; no generation or dataset upload through suite"
+    }
+  ]
+}

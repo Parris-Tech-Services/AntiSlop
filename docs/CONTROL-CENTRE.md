@@ -8,14 +8,14 @@ Node 22+ and Python 3 (design scanner). From this checkout:
 
 ```sh
 npm test
-npm run suite -- catalogue
-npm run suite -- scan /path/to/trusted-draft.md > quality.json
-npm run suite -- scan /path/to/trusted-project > quality.json
-npm run suite -- doctor > local-doctor.json
-npm run suite -- import fedora-doctor /path/to/scan.json > fedora-summary.json
-npm run suite -- import windows-doctor /path/to/crash-doctor-report.json > windows-summary.json
-npm run suite -- import autopatch /path/to/status.json > autopatch-summary.json
-npm run suite -- autopatch > autopatch-summary.json
+npm run --silent suite -- catalogue
+npm run --silent suite -- scan /path/to/trusted-draft.md > quality.json
+npm run --silent suite -- scan /path/to/trusted-project > quality.json
+npm run --silent suite -- doctor > local-doctor.json
+npm run --silent suite -- import fedora-doctor /path/to/scan.json > fedora-summary.json
+npm run --silent suite -- import windows-doctor /path/to/crash-doctor-report.json > windows-summary.json
+npm run --silent suite -- import autopatch /path/to/status.json > autopatch-summary.json
+npm run --silent suite -- autopatch > autopatch-summary.json
 ```
 
 Optional explicitly installed local tools: append `vale` or `ruff` to the scan command. No install or fix flags. On Windows Python must resolve as python, elsewhere python3. Keep JSON files outside version control. Open dashboard/index.html directly in a browser, then choose one report. The dashboard is static and offline; repository links navigate externally only when clicked. It does not submit work or show live fleet status.
@@ -70,8 +70,14 @@ Skein's MIT engine and licence are pinned at ec5d969; source hashes are checked,
 
 For ForgeGrid, run on an authorised machine that can reach the coordinator:
 ```sh
-npm run suite -- forgegrid https://COORDINATOR:8080 /private/path/coordinator-public-cert.pem SHA256_FINGERPRINT
+npm run --silent suite -- forgegrid https://COORDINATOR:8080 /private/path/coordinator-public-cert.pem SHA256_FINGERPRINT
 ```
 Use the existing coordinator's independently obtained certificate fingerprint (64 hex characters) and public certificate only; never copy its private key. This verifies TLS with the supplied certificate and exact pin, checks the coordinator-reported fingerprint, reads only status and workers, and emits aggregate worker counts. No jobs, logs or mutations. No default fleet addresses. If the certificate or API differs, it fails closed. Live host verification still requires access to your network. macOS and Windows physical-device evidence remains unverified. No private reports committed.
 
 The bridge regression tests use temporary synthetic HTTPS and HTTP servers, with a generated disposable certificate, and verify correct reads, mismatched pin rejection, no redirects, and no disclosure of identifiers. This is not a test of the actual household fleet. Browser CI uses Ubuntu 24.04 because the pinned Playwright version cannot install browsers on the new Ubuntu 26.04 runner.
+
+### Optional deterministic Dislop and dashboard ForgeGrid
+
+Use a separate trusted checkout of dislop-ai/dislop at b89340f1489ea2e53fa3391176068e2f7287bfcc (Apache-2.0). Set ANTISLOP_DISLOP_ENTRY to the absolute path of its bin/dislop.mjs, then run `npm run --silent suite -- scan draft.md dislop`. No LLM, no worklog; a bounded temporary copy of the draft is used, not the project tree. The upstream package is not bundled; CI exercises its pinned source. This is not an OS sandbox: only run trusted installed tools. The source registry is integrations/external-sources.json. Other research/model/agent plugins are not installed automatically.
+
+To show ForgeGrid inside the local dashboard, copy integrations/forgegrid.example.json to a private directory outside the repository, fill in your actual coordinator origin, public certificate path and independently verified SHA-256 fingerprint. Start `node tools/serve.mjs 8787 /private/path/config.json` and click **Read ForgeGrid status**. The browser cannot supply a host or certificate. The app returns aggregate counts only; a missing config or inaccessible service is unavailable, not healthy. Do not expose this server via a tunnel or public deployment.

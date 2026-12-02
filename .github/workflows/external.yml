@@ -18,3 +18,25 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install defluff==0.1.2
       - run: node tools/external-smoke.mjs
+  dislop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          repository: dislop-ai/dislop
+          ref: b89340f1489ea2e53fa3391176068e2f7287bfcc
+          path: .external/dislop
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: node tools/dislop-smoke.mjs
+        env:
+          ANTISLOP_DISLOP_ENTRY: .external/dislop/bin/dislop.mjs

@@ -38,8 +38,8 @@ First CLI foundation. General prose, pattern overrides, opt-in waivers, repeated
 
 ## Control Centre
 
-Run `npm run suite -- catalogue` or `npm run suite -- scan path/to/trusted-file.md`. Open [local dashboard](dashboard/index.html) from your checkout and load a JSON report. [Integration guide, safety boundaries and status](docs/CONTROL-CENTRE.md). The original Slop Index remains unchanged; two pinned open-source engines are now available. ForgeGrid and AutoPatch are handoffs, not live connected services.
+Run `npm run --silent suite -- catalogue` or `npm run --silent suite -- scan path/to/trusted-file.md`. Open [local dashboard](dashboard/index.html) from your checkout and load a JSON report. [Integration guide, safety boundaries and status](docs/CONTROL-CENTRE.md). The original Slop Index remains unchanged; two pinned open-source engines are now available. ForgeGrid and AutoPatch are handoffs, not live connected services.
 
 ### Run the interactive Control Centre
 
-With Node 22.15+ and Python 3 installed, run `npm run dashboard`, then open http://127.0.0.1:8787 on that same machine. Run `npm run suite -- scan path/to/trusted-draft.md` for four built-in/vendored engines; optional Defluff requires a separate trusted install. The dashboard can read local diagnostics and AutoPatch, and display imported ForgeGrid reports. It never grants patch authority.
+With Node 22.15+ and Python 3 installed, run `npm run dashboard`, then open http://127.0.0.1:8787 on that same machine. Run `npm run --silent suite -- scan path/to/trusted-draft.md` for four built-in/vendored engines; optional Defluff requires a separate trusted install. The dashboard can read local diagnostics and AutoPatch, and display imported ForgeGrid reports. It never grants patch authority.

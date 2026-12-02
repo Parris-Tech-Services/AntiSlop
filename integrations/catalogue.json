@@ -47,8 +47,8 @@
       "name": "dislop",
       "url": "https://github.com/dislop-ai/dislop",
       "domain": "writing/design",
-      "status": "candidate",
-      "description": "Apache-2.0; prose and artifacts, fact gate; audit offline vs cloud mode."
+      "status": "optional-cli",
+      "description": "Deterministic check only; isolated draft, disabled LLM/worklog; pinned source tested in CI."
     },
     {
       "id": "slop-forensics",

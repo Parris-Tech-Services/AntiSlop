@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import {spawnSync} from 'node:child_process';
-import {readFileSync,statSync,realpathSync,existsSync} from 'node:fs';
-import {resolve,extname,dirname} from 'node:path';
+import {readFileSync,statSync,realpathSync,existsSync,mkdtempSync,writeFileSync,rmSync} from 'node:fs';
+import {resolve,extname,dirname,join} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import os from 'node:os';
 import {get} from 'node:http';
@@ -11,8 +11,8 @@ export const catalogue=JSON.parse(readFileSync(new URL('../integrations/catalogu
 const file=p=>resolve(root,p);
 const now=()=>new Date().toISOString();
 const env=()=>Object.fromEntries(Object.entries(process.env).filter(([k])=>['PATH','PATHEXT','SYSTEMROOT','WINDIR','HOME','USERPROFILE','TEMP','TMP','TMPDIR','LANG','LC_ALL'].includes(k.toUpperCase())));
-function invoke(cmd,args,{cwd=root,accepted=[0],timeout=60000}={}){
-  const r=spawnSync(cmd,args,{cwd,env:env(),encoding:'utf8',timeout,maxBuffer:16*1024*1024,windowsHide:true,shell:false});
+function invoke(cmd,args,{cwd=root,accepted=[0],timeout=60000,extraEnv={}}={}){
+  const r=spawnSync(cmd,args,{cwd,env:{...env(),...extraEnv},encoding:'utf8',timeout,maxBuffer:16*1024*1024,windowsHide:true,shell:false});
   if(r.error) return {status:r.error.code==='ENOENT'?'unavailable':'error',exit:r.status??null,reason:r.error.code??'execution-error'};
   if(!accepted.includes(r.status))return {status:'error',exit:r.status,reason:'unexpected exit; inspect tool separately'};
   try {return {status:'observed',exit:r.status,report:JSON.parse(r.stdout)};}catch{return {status:'error',exit:r.status,reason:'invalid JSON output'};}
@@ -35,6 +35,21 @@ export function scan(target,optional=[]){
   if(results['design-antislop'].report?.scanned===0)results['design-antislop']={status:'skipped',reason:'No eligible design/code/copy files'};
   for(const id of optional){
     if(id==='vale')results.vale=invoke('vale',['--output=JSON',p],{accepted:[0,1]});
+    else if(id==='dislop'){
+      if(!st.isFile()||!/\.(md|txt|html?|svg)$/i.test(p))results.dislop=skip('Select one supported text or web file');
+      else{
+        const temp=mkdtempSync(join(os.tmpdir(),'antislop-dislop-'));
+        try{
+          if(st.size>2*1024*1024)throw Error('Dislop input exceeds 2 MiB');
+          const draft=join(temp,'draft'+extname(p));writeFileSync(draft,readFileSync(p));
+          const entry=process.env.ANTISLOP_DISLOP_ENTRY;
+          const cmd=entry?process.execPath:'dislop';
+          const args=[...(entry?[resolve(entry)]:[]),'check',draft,'--no-llm','--engine','off','--format','json'];
+          results.dislop=invoke(cmd,args,{cwd:temp,accepted:[0,1],extraEnv:{HOME:temp,USERPROFILE:temp,DISLOP_CONFIG_DIR:temp,DISLOP_WORKLOG:'0'}});
+          if(results.dislop.status==='observed'&&(!Array.isArray(results.dislop.report)||!results.dislop.report.length))results.dislop={status:'skipped',reason:'No reportable documents'};
+        }finally{rmSync(temp,{recursive:true,force:true});}
+      }
+    }
     else if(id==='defluff')results.defluff=prose?invoke('defluff',['lint',p,'--json','--no-project-overlay'],{accepted:[0,1]}):skip('Select a single prose file');
     else if(id==='ruff')results.ruff=invoke('ruff',['check','--output-format=json',p],{accepted:[0,1]});
     else throw Error('Unsupported optional CLI: '+id);
@@ -99,6 +114,6 @@ async function main(argv){
   if(action==='autopatch'&&!arg)return readAutoPatch();
   if(action==='forgegrid'&&arg&&rest.length===2)return forgeGridStatus(arg,rest[0],rest[1]);
   if(action==='import'&&arg&&rest.length===1){const p=rest[0];if(statSync(p).size>16*1024*1024)throw Error('Report too large');return importReport(arg,JSON.parse(readFileSync(p,'utf8').replace(/^\uFEFF/,'')));}
-  throw Error('Usage: suite catalogue | scan <trusted-path> [vale] [ruff] [defluff] | doctor | autopatch | forgegrid <https-origin> <cert.pem> <sha256> | import <provider-id> <report.json>');
+  throw Error('Usage: suite catalogue | scan <trusted-path> [vale] [ruff] [defluff] [dislop] | doctor | autopatch | forgegrid <https-origin> <cert.pem> <sha256> | import <provider-id> <report.json>');
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){try{const r=await main(process.argv.slice(2));console.log(JSON.stringify(r,null,2));if(r.results&&Object.values(r.results).some(v=>v.status==='error'))process.exitCode=2;}catch(e){console.error(e.message);process.exitCode=2;}}

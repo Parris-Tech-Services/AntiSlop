@@ -1,0 +1,7 @@
+{
+  "forgegrid": {
+    "origin": "https://COORDINATOR:8080",
+    "certificate": "coordinator-public-cert.pem",
+    "fingerprint": "INDEPENDENT_64_HEX_SHA256_FINGERPRINT"
+  }
+}
