@@ -2,7 +2,7 @@
 import {get} from 'node:https';
 import {X509Certificate} from 'node:crypto';
 import {Buffer} from 'node:buffer';
-import {readFileSync} from 'node:fs';
+import {readFileSync,statSync} from 'node:fs';
 const fp=c=>c.fingerprint256.replaceAll(':','').toLowerCase();
 export function validateForgeGridConfig(url,pem,expected){
   const u=new URL(url);
@@ -24,6 +24,14 @@ function read(config,path){
       res.on('error',reject);res.on('end',()=>{try{resolve(JSON.parse(Buffer.concat(chunks).toString('utf8')));}catch{reject(Error('Invalid coordinator JSON'));}});
     });const deadline=setTimeout(()=>r.destroy(Error('Coordinator timeout')),5000);r.on('close',()=>clearTimeout(deadline));r.on('error',reject);
   });
+}
+export function readForgeGridLogin(path){
+  const stat=statSync(path);
+  if(!stat.isFile()||stat.size>8192)throw Error('Invalid ForgeGrid login file');
+  if(process.platform!=='win32'&&((stat.mode&0o077)!==0||stat.uid!==process.getuid()))throw Error('ForgeGrid login file must be private and user-owned');
+  const password=readFileSync(path,'utf8').match(/^Password:\s*([^\r\n]+)$/m)?.[1]?.trim();
+  if(!password||password.length<16||password.length>512)throw Error('ForgeGrid login file has no valid password field');
+  return password;
 }
 export async function forgeGridStatus(url,certFile,expected,adminToken){
   const config=validateForgeGridConfig(url,readFileSync(certFile),expected);

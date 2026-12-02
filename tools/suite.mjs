@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 import {spawnSync} from 'node:child_process';
-import {readFileSync,statSync,realpathSync,existsSync,mkdtempSync,writeFileSync,rmSync} from 'node:fs';
+import {readFileSync,statSync,realpathSync,existsSync,mkdtempSync,writeFileSync,rmSync,openSync,fstatSync,readSync,closeSync,constants} from 'node:fs';
 import {resolve,extname,dirname,join} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import os from 'node:os';
 import {get} from 'node:http';
-import {forgeGridStatus} from './forgegrid-read.mjs';
+import {forgeGridStatus,readForgeGridLogin} from './forgegrid-read.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 export const catalogue=JSON.parse(readFileSync(new URL('../integrations/catalogue.json',import.meta.url),'utf8'));
 const file=p=>resolve(root,p);
@@ -79,7 +79,8 @@ export function importReport(id,data){
   if(id==='fedora-doctor'){
     if(data.schema_version!==1||!data.metadata||!Array.isArray(data.findings)||!data.counts||!data.checks||!['quick','full','deep'].includes(data.metadata.mode))throw Error('Unsupported Fedora Doctor report shape');
     const counts={};for(const k of ['critical','warning','info']){const n=data.counts[k];if(!Number.isSafeInteger(n)||n<0)throw Error('Invalid count');counts[k]=n;}
-    summary={...summary,mode:data.metadata.mode,counts,findings:data.findings.length,checkCount:Object.keys(data.checks).length};
+    const timestamp=typeof data.metadata.generated==='string'?Date.parse(data.metadata.generated):NaN;
+    summary={...summary,mode:data.metadata.mode,counts,findings:data.findings.length,checkCount:Object.keys(data.checks).length,sourceGenerated:Number.isFinite(timestamp)?new Date(timestamp).toISOString():null};
   }
   if(id==='windows-doctor'){
     const getField=(obj,key)=>obj?.[key]??obj?.[key[0].toLowerCase()+key.slice(1)];
@@ -112,14 +113,29 @@ export function readAutoPatch(){
     const deadline=setTimeout(()=>request.destroy(Error('AutoPatch loopback request timed out')),5000);request.on('close',()=>clearTimeout(deadline));request.on('error',reject);
   });
 }
+// Bounded local file read; raw evidence never leaves this process.
+export function importReportFile(id,path){
+  const max=(id==='fedora-doctor'?64:16)*1024*1024;
+  const fd=openSync(path,constants.O_RDONLY | (constants.O_NONBLOCK??0));
+  try{
+    const stat=fstatSync(fd);
+    if(!stat.isFile()||stat.size>max)throw Error('Report must be a regular file within the provider size limit');
+    const buffer=Buffer.alloc(stat.size+1);let offset=0;
+    while(offset<buffer.length){const n=readSync(fd,buffer,offset,buffer.length-offset,null);if(!n)break;offset+=n;}
+    if(offset!==stat.size||fstatSync(fd).mtimeMs!==stat.mtimeMs)throw Error('Report changed while reading; retry with a completed export');
+    let data;
+    try{data=JSON.parse(buffer.subarray(0,offset).toString('utf8').replace(/^\uFEFF/,''));}catch{throw Error('Invalid report JSON');}
+    return importReport(id,data);
+  }finally{closeSync(fd);}
+}
 async function main(argv){
   const [action,arg,...rest]=argv;
   if(action==='catalogue'&&!arg)return catalogue;
   if(action==='scan'&&arg)return scan(arg,rest);
   if(action==='doctor'&&!arg)return localDoctor();
   if(action==='autopatch'&&!arg)return readAutoPatch();
-  if(action==='forgegrid'&&arg&&rest.length===2)return forgeGridStatus(arg,rest[0],rest[1]);
-  if(action==='import'&&arg&&rest.length===1){const p=rest[0];if(statSync(p).size>16*1024*1024)throw Error('Report too large');return importReport(arg,JSON.parse(readFileSync(p,'utf8').replace(/^\uFEFF/,'')));}
-  throw Error('Usage: suite catalogue | scan <trusted-path> [vale] [ruff] [defluff] [dislop] | doctor | autopatch | forgegrid <https-origin> <cert.pem> <sha256> | import <provider-id> <report.json>');
+  if(action==='forgegrid'&&arg&&[2,3].includes(rest.length))return forgeGridStatus(arg,rest[0],rest[1],rest[2]?readForgeGridLogin(rest[2]):undefined);
+  if(action==='import'&&arg&&rest.length===1)return importReportFile(arg,rest[0]);
+  throw Error('Usage: suite catalogue | scan <trusted-path> [vale] [ruff] [defluff] [dislop] | doctor | autopatch | forgegrid <https-origin> <cert.pem> <sha256> [private-login-file] | import <provider-id> <report.json>');
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){try{const r=await main(process.argv.slice(2));console.log(JSON.stringify(r,null,2));if(r.results&&Object.values(r.results).some(v=>v.status==='error'))process.exitCode=2;}catch(e){console.error(e.message);process.exitCode=2;}}

@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import {localDoctor,readAutoPatch} from './suite.mjs';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {resolve,dirname} from 'node:path';
-import {forgeGridStatus} from './forgegrid-read.mjs';
+import {forgeGridStatus,readForgeGridLogin} from './forgegrid-read.mjs';
 const html=readFileSync(new URL('../dashboard/index.html',import.meta.url));
 export function createDashboard({doctor=localDoctor,autopatch=readAutoPatch,forgegrid=async()=>{throw Error('Configure ForgeGrid first');}}={}){
   const server=createServer(async(req,res)=>{
@@ -25,9 +25,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
     if(!cfg.forgegrid||typeof cfg.forgegrid.origin!=='string'||typeof cfg.forgegrid.certificate!=='string'||typeof cfg.forgegrid.fingerprint!=='string')throw Error('Invalid private ForgeGrid config');
     cfg.forgegrid.certificate=resolve(dirname(path),cfg.forgegrid.certificate);
     if(cfg.forgegrid.adminTokenFile){
-      const login=readFileSync(resolve(dirname(path),cfg.forgegrid.adminTokenFile),'utf8');
-      cfg.forgegrid.adminToken=login.match(/^Password:\s*(.+)$/m)?.[1]?.trim();
-      if(!cfg.forgegrid.adminToken)throw Error('ForgeGrid login file has no password field');
+      cfg.forgegrid.adminToken=readForgeGridLogin(resolve(dirname(path),cfg.forgegrid.adminTokenFile));
     }
   }
   const s=createDashboard(cfg?{forgegrid:()=>forgeGridStatus(cfg.forgegrid.origin,cfg.forgegrid.certificate,cfg.forgegrid.fingerprint,cfg.forgegrid.adminToken)}:{});s.listen(port,'127.0.0.1',()=>console.log('http://127.0.0.1:'+s.address().port));
