@@ -128,3 +128,10 @@ This record supersedes the earlier worker-count, importer-limit, AutoPatch and u
 - Ran a bounded read-only presence check through Action1 on both connected Windows endpoints. Both executions returned `Success`; neither endpoint had a Windows Doctor executable or report in the checked standard locations, and neither had a registered Windows Doctor/Crash Doctor product.
 - This confirms no existing live Windows Doctor report is available to ingest from the connected fleet. Creating one would require deploying or running the Doctor remotely, which is outside the authorised scope. Next action: run/export Windows Doctor locally on an authorised Windows computer and provide its generated report through the existing private receipt path.
 - No endpoint settings, software, or files were changed by this check. No endpoint names, IDs, or raw reports are recorded here.
+
+### Shared search service follow-up — 2 December 2026
+
+- Found the existing `forgegrid-searxng` container stopped. Its existing host port mapping is loopback-only (`127.0.0.1:8888`); started the existing container without changing its configuration or installing software.
+- `GET /healthz` returned HTTP 200. A synthetic `GET /search` request with JSON format returned HTTP 200 and 20 results. This verifies the local search API only; no private documents or report contents were submitted.
+- No local Ollama or Open WebUI process/container was found, and the configured Ollama-compatible service on port 11435 had previously timed out. Model inventory and inference remain blocked until that existing inference service is reachable.
+- Next safe step: connect an existing application only where its owner and data flow are appropriate. ResearchAtlas currently searches its own catalogue client-side; sending user-entered queries to external search providers needs an explicit product/privacy decision. No application was changed to forward queries.
