@@ -1,0 +1,4 @@
+{
+  "allow": [],
+  "note": "No default global exceptions. Copy this file and supply --allow; give each exception a reason."
+}

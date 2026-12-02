@@ -1,5 +1,35 @@
 # AntiSlop
 
-A shared, model-independent toolkit for identifying generic writing, repetitive patterns and low-quality AI-assisted work. It is a quality aid, not an AI-authorship detector.
+Shared quality tooling for writing, fiction, research, documentation, software and interfaces. Scores are editorial signals, not AI-authorship probabilities. The goal is better work, not fewer em dashes.
 
-The source of truth for reusable scoring, profiles, evidence and future integrations. See the roadmap and methodology once imported.
+## Start here
+
+Requires Node.js 22+; no dependencies.
+
+```sh
+npm test
+npm run slop -- path/to/writing
+npm run slop -- path/to/writing --json
+npm run slop -- path/to/writing --check --max-score 15
+npm run slop -- path/to/writing --boilerplate
+npm run slop -- path/to/writing --patterns custom-patterns.json --allow custom-waivers.json
+```
+
+Input: Markdown, plain text and JSON. Minimum 120 words by default; use --min-words for short excerpts (scores are noisy). Explicit targets are required. No eligible documents exits 2. A failing gate exits 1. Reports include matched patterns, source locations where available, scores and visible waivers. JSON locations for arbitrary JSON are formatted rather than original source lines; NPC dossier paths are best-effort.
+
+| Score | Interpretation |
+|---|---|
+| 0–5 | Target |
+| >5–15 | Review |
+| >15 | Revise |
+
+The index is weighted hits per 1,000 words, not a bounded percentage. Review the flagged text; preserve genuine technical vocabulary, evidence qualifiers, quotations, names and deliberate stylistic choices.
+
+- [Methodology](docs/METHODOLOGY.md)
+- [Provenance and earlier evidence](docs/PROVENANCE.md)
+- [Lantern Road profile reference](profiles/lantern-road.json)
+- [Roadmap and acceptance criteria](ROADMAP.md)
+
+## Status
+
+First CLI foundation. General prose, pattern overrides, opt-in waivers, repeated phrases, corpus boilerplate and threshold checks are implemented. The name checker, semantic originality, code/UI quality, portfolio dashboard, browser app and cross-repo rollout are planned, not implemented. No external service or text upload is needed to run the CLI.

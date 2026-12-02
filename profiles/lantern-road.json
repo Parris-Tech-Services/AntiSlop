@@ -1,0 +1,40 @@
+{
+  "description": "Lantern Road draft quality rules (not an approved canon change)",
+  "banned_words": [
+    "delve",
+    "tapestry",
+    "testament",
+    "palpable",
+    "shimmer",
+    "cacophony",
+    "symphony",
+    "myriad",
+    "plethora"
+  ],
+  "banned_phrases": [
+    "it's not just",
+    "a testament to",
+    "the air was thick with",
+    "little did they know",
+    "the silence was deafening",
+    "in conclusion"
+  ],
+  "watchlist_names": [
+    "Elara",
+    "Elias",
+    "Kael",
+    "Lyra",
+    "Aria",
+    "Seraphina",
+    "Thorne",
+    "Cassian",
+    "Isolde",
+    "Nova"
+  ],
+  "slop_budget": {
+    "median_max": 5,
+    "file_max": 15
+  },
+  "source": "https://github.com/Parris-Tech-Services/lantern-road/blob/main/docs/VOICE-BIBLE.md#7-slop-and-quality-rules",
+  "note": "Name checks and hard banned-word enforcement are roadmap items; this reference profile is not yet executable."
+}
