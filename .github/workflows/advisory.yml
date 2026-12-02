@@ -1,0 +1,95 @@
+name: Shared advisory writing quality
+on:
+  workflow_call:
+    inputs:
+      targets:
+        description: JSON array of explicitly selected project-relative prose targets
+        required: true
+        type: string
+      patterns:
+        description: Optional existing project pattern JSON
+        default: ''
+        type: string
+      waivers:
+        description: Optional existing project waiver JSON
+        default: ''
+        type: string
+permissions:
+  contents: read
+jobs:
+  advisory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: project
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          repository: Parris-Tech-Services/AntiSlop
+          ref: 7604a73fef2b3db93d45db4c57e88cff25610183
+          path: engine
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Run shared engine and publish aggregate evidence only
+        env:
+          TARGETS_JSON: ${{ inputs.targets }}
+          PATTERNS_PATH: ${{ inputs.patterns }}
+          WAIVERS_PATH: ${{ inputs.waivers }}
+          PROJECT_SHA: ${{ github.sha }}
+          ENGINE_SHA: '7604a73fef2b3db93d45db4c57e88cff25610183'
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import {spawnSync} from 'node:child_process';
+          import {realpathSync,statSync,readdirSync,appendFileSync,readFileSync} from 'node:fs';
+          import {resolve,relative,sep,isAbsolute} from 'node:path';
+          import {createHash} from 'node:crypto';
+          const project=realpathSync('project'), engine=realpathSync('engine');
+          function selected(value){
+            if(typeof value!=='string'||!value||value.startsWith('-')||isAbsolute(value)||value.split(/[\\/]/).some(p=>p==='..'||p==='.git'))throw Error('Unsafe target');
+            const p=realpathSync(resolve(project,value)), rel=relative(project,p);
+            if(!rel||rel==='..'||rel.startsWith('..'+sep)||isAbsolute(rel))throw Error('Target outside selected project');
+            if(resolve(project,value)!==p)throw Error('Symlink target not allowed');
+            return rel;
+          }
+          let bytes=0, files=0;
+          function inspect(p){
+            const st=statSync(p);
+            if(st.isDirectory()){
+              for(const entry of readdirSync(p,{withFileTypes:true})){
+                if(entry.isSymbolicLink()||entry.name.startsWith('.')||['node_modules','dist','build','coverage'].includes(entry.name))continue;
+                inspect(resolve(p,entry.name));
+              }
+            }else if(st.isFile()){
+              files++;bytes+=st.size;
+              if(files>2000||bytes>32*1024*1024)throw Error('Selected corpus exceeds advisory budget');
+            }
+          }
+          const raw=JSON.parse(process.env.TARGETS_JSON);
+          if(!Array.isArray(raw)||!raw.length||raw.length>20)throw Error('Choose 1–20 explicit targets');
+          const targets=raw.map(selected);
+          for(const t of targets)inspect(resolve(project,t));
+          const args=[resolve(engine,'tools/slop-index.mjs'),...targets,'--json'];
+          const rules={};
+          for(const [flag,key,value] of [['--patterns','patterns',process.env.PATTERNS_PATH],['--allow','waivers',process.env.WAIVERS_PATH]]){
+            if(value){
+              const p=selected(value);
+              const st=statSync(resolve(project,p));
+              if(!st.isFile()||st.size>1024*1024)throw Error('Invalid rule file');
+              args.push(flag,p);
+              rules[key]=createHash('sha256').update(readFileSync(resolve(project,p))).digest('hex');
+            }
+          }
+          const r=spawnSync(process.execPath,args,{cwd:project,env:{PATH:process.env.PATH},timeout:120000,maxBuffer:32*1024*1024,encoding:'utf8',shell:false});
+          if(r.status!==0||r.error)throw Error('Shared engine failed or no eligible prose. Inspect locally; raw evidence not logged.');
+          const report=JSON.parse(r.stdout), c=report.corpus;
+          if(!c||!Number.isSafeInteger(c.files)||c.files<1||!Number.isSafeInteger(c.words)||!Number.isFinite(c.meanScore)||!Number.isFinite(c.worstScore))throw Error('Invalid or empty corpus report');
+          const summary={schema_version:1,project_commit:process.env.PROJECT_SHA,engine_commit:process.env.ENGINE_SHA,rules,documents:c.files,words:c.words,mean_score:c.meanScore,worst_score:c.worstScore,skipped_short:c.skippedShort,mirrors:c.mirrors,mode:'advisory-only'};
+          const json=JSON.stringify(summary,null,2);
+          console.log(json);
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY,'## Shared AntiSlop advisory report\n\nScores are editorial signals, not proof of authorship or quality. Existing project gates remain authoritative.\n\n~~~json\n'+json+'\n~~~\n');
+          JS
