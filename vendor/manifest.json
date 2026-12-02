@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "file": "vendor/bdouble/LICENSE",
+      "source": "https://github.com/bdouble/anti-slop/blob/9673a17dd3570df2b1acbc8cf205cec9f2312540/LICENSE",
+      "git_blob": "89ff3be851de986739ccbf2913df5df447211e2d"
+    },
+    {
+      "file": "vendor/bdouble/THIRD_PARTY_NOTICES.md",
+      "source": "https://github.com/bdouble/anti-slop/blob/9673a17dd3570df2b1acbc8cf205cec9f2312540/THIRD_PARTY_NOTICES.md",
+      "git_blob": "a854b79d6e1d4cd5da5009e88d0ccfed10543003"
+    },
+    {
+      "file": "vendor/bdouble/slop-lint.mjs",
+      "source": "https://github.com/bdouble/anti-slop/blob/9673a17dd3570df2b1acbc8cf205cec9f2312540/skills/anti-slop/scripts/slop-lint.mjs",
+      "git_blob": "36ee6efbadfb0a9fa40ad9eedf1c13185c6690d8"
+    },
+    {
+      "file": "vendor/bdouble/patterns.mjs",
+      "source": "https://github.com/bdouble/anti-slop/blob/9673a17dd3570df2b1acbc8cf205cec9f2312540/skills/anti-slop/data/patterns.mjs",
+      "git_blob": "98970913b848c362a8b692e8530ec4ba4366af02"
+    },
+    {
+      "file": "vendor/design-antislop/LICENSE",
+      "source": "https://github.com/cschuman/design-antislop/blob/310f716183d4d20237566ac51c162bbd4cd1a72d/LICENSE",
+      "git_blob": "60088659348882e40a736074584510295bf2da26"
+    },
+    {
+      "file": "vendor/design-antislop/slopcheck",
+      "source": "https://github.com/cschuman/design-antislop/blob/310f716183d4d20237566ac51c162bbd4cd1a72d/skills/design-antislop/slopcheck",
+      "git_blob": "7408afeb4e5a0b7045674343857725386b40f3b7"
+    },
+    {
+      "file": "vendor/design-antislop/signatures.json",
+      "source": "https://github.com/cschuman/design-antislop/blob/310f716183d4d20237566ac51c162bbd4cd1a72d/skills/design-antislop/signatures.json",
+      "git_blob": "1f06f555f6819683eedfa163b3d335cdc8332507"
+    }
+  ],
+  "policy": "Exact upstream source and notices. Do not execute installer scripts or auto-update. Review dependencies, licences and behaviour before expanding."
+}

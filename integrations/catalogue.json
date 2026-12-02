@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "reviewed": "2026-12-02",
+  "tools": [
+    {
+      "id": "slop-index",
+      "name": "AntiSlop",
+      "url": "https://github.com/Parris-Tech-Services/AntiSlop",
+      "domain": "writing",
+      "status": "built-in",
+      "description": "Weighted corpus style score; separate from other engines."
+    },
+    {
+      "id": "bdouble",
+      "name": "bdouble anti-slop",
+      "url": "https://github.com/bdouble/anti-slop",
+      "domain": "writing",
+      "status": "vendored",
+      "description": "Pinned Node linter and patterns; own scores and findings."
+    },
+    {
+      "id": "design-antislop",
+      "name": "design-antislop",
+      "url": "https://github.com/cschuman/design-antislop",
+      "domain": "design/code",
+      "status": "vendored",
+      "description": "Pinned Python scanner; UX, visual, copy and code signatures."
+    },
+    {
+      "id": "skein",
+      "name": "Skein anti-slop",
+      "url": "https://github.com/SkeinLLC/anti-slop",
+      "domain": "writing",
+      "status": "candidate",
+      "description": "MIT; CLI/VS Code, configurable vocabulary and openers."
+    },
+    {
+      "id": "defluff",
+      "name": "defluff",
+      "url": "https://github.com/ahmedak/defluff",
+      "domain": "writing",
+      "status": "candidate",
+      "description": "MIT; deterministic prose analysis and lexical packs."
+    },
+    {
+      "id": "dislop",
+      "name": "dislop",
+      "url": "https://github.com/dislop-ai/dislop",
+      "domain": "writing/design",
+      "status": "candidate",
+      "description": "Apache-2.0; prose and artifacts, fact gate; audit offline vs cloud mode."
+    },
+    {
+      "id": "slop-forensics",
+      "name": "slop-forensics",
+      "url": "https://github.com/sam-paech/slop-forensics",
+      "domain": "research",
+      "status": "candidate",
+      "description": "MIT; derive model-specific lexical frequencies."
+    },
+    {
+      "id": "antislop-sampler",
+      "name": "antislop-sampler",
+      "url": "https://github.com/sam-paech/antislop-sampler",
+      "domain": "generation",
+      "status": "candidate",
+      "description": "Apache-2.0; backtracking sampler; model compatibility and output quality testing required."
+    },
+    {
+      "id": "auto-antislop",
+      "name": "auto-antislop",
+      "url": "https://github.com/sam-paech/auto-antislop",
+      "domain": "generation",
+      "status": "candidate",
+      "description": "Iterative preference data; licence/data/compute review needed."
+    },
+    {
+      "id": "vale-agent-prose",
+      "name": "vale-agent-prose",
+      "url": "https://github.com/dteirney/vale-agent-prose",
+      "domain": "writing",
+      "status": "candidate",
+      "description": "Rule bundle; check individual package licences."
+    },
+    {
+      "id": "avoid-ai-writing",
+      "name": "avoid-ai-writing",
+      "url": "https://github.com/conorbronsdon/avoid-ai-writing",
+      "domain": "writing",
+      "status": "candidate",
+      "description": "Already has attributed adaptations in vendored bdouble; assess incremental value."
+    },
+    {
+      "id": "slopstop",
+      "name": "slopstop",
+      "url": "https://github.com/gia-uh/slopstop",
+      "domain": "research",
+      "status": "candidate",
+      "description": "Editing research, review before reuse."
+    },
+    {
+      "id": "anti-ai-slop",
+      "name": "anti-ai-slop",
+      "url": "https://github.com/muris11/anti-ai-slop",
+      "domain": "design",
+      "status": "candidate",
+      "description": "MIT; design and agent rules."
+    },
+    {
+      "id": "miqdad",
+      "name": "anti-slop design rules",
+      "url": "https://github.com/miqdadbadjuber/anti-slop",
+      "domain": "design",
+      "status": "candidate",
+      "description": "MIT; design, accessibility and copy."
+    },
+    {
+      "id": "oxlint-anti-slop",
+      "name": "Oxlint anti-slop",
+      "url": "https://github.com/dmmulroy/anti-slop",
+      "domain": "code",
+      "status": "candidate",
+      "description": "MIT; opinionated JS/TS rules, integrate per project."
+    },
+    {
+      "id": "slop-audit",
+      "name": "slop-audit",
+      "url": "https://github.com/openhonest/slop-audit",
+      "domain": "code",
+      "status": "candidate",
+      "description": "Apache-2.0; finite-testability indicators; claims require validation."
+    },
+    {
+      "id": "vernsg",
+      "name": "PR prose anti-slop",
+      "url": "https://github.com/VernSG/anti-slop",
+      "domain": "code",
+      "status": "candidate",
+      "description": "PR description and commit writing; do not auto-close contributions."
+    },
+    {
+      "id": "vale",
+      "name": "Vale",
+      "url": "https://github.com/vale-cli/vale",
+      "domain": "writing",
+      "status": "optional-cli",
+      "description": "Use locally installed Vale, configuration owned by project."
+    },
+    {
+      "id": "ruff",
+      "name": "Ruff",
+      "url": "https://github.com/astral-sh/ruff",
+      "domain": "code",
+      "status": "optional-cli",
+      "description": "Use locally installed Ruff check, no fix flags."
+    },
+    {
+      "id": "jscpd",
+      "name": "jscpd",
+      "url": "https://github.com/kucherenko/jscpd",
+      "domain": "code",
+      "status": "candidate",
+      "description": "Duplicate code; machine-readable reports and language coverage."
+    },
+    {
+      "id": "lychee",
+      "name": "Lychee",
+      "url": "https://github.com/lycheeverse/lychee",
+      "domain": "links",
+      "status": "candidate",
+      "description": "Link checks may contact external sites; explicit approval, private URL exclusion."
+    },
+    {
+      "id": "osquery",
+      "name": "osquery",
+      "url": "https://github.com/osquery/osquery",
+      "domain": "diagnostics",
+      "status": "candidate",
+      "description": "Cross-platform host inventory; narrowly approved read-only queries."
+    },
+    {
+      "id": "gitleaks",
+      "name": "Gitleaks",
+      "url": "https://github.com/gitleaks/gitleaks",
+      "domain": "security",
+      "status": "candidate",
+      "description": "Secret scanning; redact evidence, review licence restrictions."
+    },
+    {
+      "id": "trivy",
+      "name": "Trivy",
+      "url": "https://github.com/aquasecurity/trivy",
+      "domain": "security",
+      "status": "candidate",
+      "description": "Vulnerability and configuration scans; database freshness matters."
+    },
+    {
+      "id": "forgegrid",
+      "name": "ForgeGrid",
+      "url": "https://github.com/Parris-Tech-Services/ForgeGrid",
+      "domain": "fleet",
+      "status": "handoff",
+      "description": "Worker scheduler owns execution; run suite as an explicit job, no automatic submit."
+    },
+    {
+      "id": "autopatch",
+      "name": "AutoPatch",
+      "url": "https://github.com/Parris-Tech-Services/autopatch-windows",
+      "domain": "patching",
+      "status": "handoff",
+      "description": "Read-only posture; local authorised patch policy stays upstream."
+    },
+    {
+      "id": "fedora-doctor",
+      "name": "Fedora Crash Doctor",
+      "url": "https://github.com/Parris-Tech-Services/FedoraCrashDoctor",
+      "domain": "diagnostics",
+      "status": "report-import",
+      "description": "Import v1 JSON summary; use upstream GUI/CLI for capture."
+    },
+    {
+      "id": "windows-doctor",
+      "name": "Windows Doctor",
+      "url": "https://github.com/Parris-Tech-Services/hprobooktroubleshoot",
+      "domain": "diagnostics",
+      "status": "handoff",
+      "description": "Upstream WindowsCrashDoctor desktop and JSON export; generic report import pending specific schema."
+    },
+    {
+      "id": "mac-doctor",
+      "name": "Mac Doctor",
+      "url": null,
+      "domain": "diagnostics",
+      "status": "built-in-basic",
+      "description": "New local baseline; existing standalone repository not located."
+    },
+    {
+      "id": "dadlan",
+      "name": "DadLAN Control Centre",
+      "url": "https://github.com/Parris-Tech-Services/DadlanControlCentre",
+      "domain": "fleet",
+      "status": "handoff",
+      "description": "Fleet navigation; no remote action."
+    },
+    {
+      "id": "action1",
+      "name": "Action1",
+      "url": "https://github.com/Parris-Tech-Services/Action1",
+      "domain": "fleet",
+      "status": "handoff",
+      "description": "Owner-approved endpoint diagnostics; no stored credentials."
+    },
+    {
+      "id": "disk-cleanup",
+      "name": "Disk Cleanup Audit",
+      "url": "https://github.com/Parris-Tech-Services/DiskCleanupAudit",
+      "domain": "diagnostics",
+      "status": "handoff",
+      "description": "Dry-run and human confirmation stay upstream."
+    },
+    {
+      "id": "hermes",
+      "name": "Hermes Control",
+      "url": "https://github.com/Parris-Tech-Services/HermesControl",
+      "domain": "agents",
+      "status": "handoff",
+      "description": "No installation or gateway startup through this suite."
+    }
+  ]
+}

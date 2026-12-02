@@ -1,0 +1,6 @@
+node_modules/
+*.local.json
+quality.json
+local-doctor.json
+fedora-summary.json
+private-reports/

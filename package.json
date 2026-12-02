@@ -9,6 +9,7 @@
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "slop": "node tools/slop-index.mjs",
-    "slop:check": "node tools/slop-index.mjs --check"
+    "slop:check": "node tools/slop-index.mjs --check",
+    "suite": "node tools/suite.mjs"
   }
 }

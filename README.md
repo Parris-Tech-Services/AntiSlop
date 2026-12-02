@@ -35,3 +35,7 @@ The index is weighted hits per 1,000 words, not a bounded percentage. Review the
 ## Status
 
 First CLI foundation. General prose, pattern overrides, opt-in waivers, repeated phrases, corpus boilerplate and threshold checks are implemented. The name checker, semantic originality, code/UI quality, portfolio dashboard, browser app and cross-repo rollout are planned, not implemented. No external service or text upload is needed to run the CLI.
+
+## Control Centre
+
+Run `npm run suite -- catalogue` or `npm run suite -- scan path/to/trusted-file.md`. Open [local dashboard](dashboard/index.html) from your checkout and load a JSON report. [Integration guide, safety boundaries and status](docs/CONTROL-CENTRE.md). The original Slop Index remains unchanged; two pinned open-source engines are now available. ForgeGrid and AutoPatch are handoffs, not live connected services.
