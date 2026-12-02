@@ -1,0 +1,42 @@
+[
+  {
+    "file": "vendor/skein/LICENSE",
+    "source": "https://github.com/SkeinLLC/anti-slop/blob/ec5d9696dc715854fb81fe9234d964e5fd8f791c/LICENSE",
+    "git_blob": "0ac16b91dff7c3626cb7f017a921f94ff456e395"
+  },
+  {
+    "file": "vendor/skein/src/cli.ts",
+    "source": "https://github.com/SkeinLLC/anti-slop/blob/ec5d9696dc715854fb81fe9234d964e5fd8f791c/src/cli.ts",
+    "git_blob": "0fed011318fe650ee6e2fd87231aafb184d401b9"
+  },
+  {
+    "file": "vendor/skein/src/engine/config.ts",
+    "source": "https://github.com/SkeinLLC/anti-slop/blob/ec5d9696dc715854fb81fe9234d964e5fd8f791c/src/engine/config.ts",
+    "git_blob": "1fadbcae767eda22ec1af9859dd592f8654a6b0e"
+  },
+  {
+    "file": "vendor/skein/src/engine/defaults.ts",
+    "source": "https://github.com/SkeinLLC/anti-slop/blob/ec5d9696dc715854fb81fe9234d964e5fd8f791c/src/engine/defaults.ts",
+    "git_blob": "1a1672139bb6db51be887b97db6161aaefadb8ee"
+  },
+  {
+    "file": "vendor/skein/src/engine/engine.ts",
+    "source": "https://github.com/SkeinLLC/anti-slop/blob/ec5d9696dc715854fb81fe9234d964e5fd8f791c/src/engine/engine.ts",
+    "git_blob": "09f2b26058b3b294c9d1e5043585257216c4d404"
+  },
+  {
+    "file": "vendor/skein/src/engine/index.ts",
+    "source": "https://github.com/SkeinLLC/anti-slop/blob/ec5d9696dc715854fb81fe9234d964e5fd8f791c/src/engine/index.ts",
+    "git_blob": "cafaf5b7c06eea46f6fcdd669a4b5c6f0f83fd06"
+  },
+  {
+    "file": "vendor/skein/src/engine/presets.ts",
+    "source": "https://github.com/SkeinLLC/anti-slop/blob/ec5d9696dc715854fb81fe9234d964e5fd8f791c/src/engine/presets.ts",
+    "git_blob": "658681ef8a10e0291a4faab1e00382f893062d61"
+  },
+  {
+    "file": "vendor/skein/src/engine/tokenize.ts",
+    "source": "https://github.com/SkeinLLC/anti-slop/blob/ec5d9696dc715854fb81fe9234d964e5fd8f791c/src/engine/tokenize.ts",
+    "git_blob": "79b9bf933a90ff56b48c536858156a0745c97141"
+  }
+]
