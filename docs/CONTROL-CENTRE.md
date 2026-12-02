@@ -90,7 +90,7 @@ To show ForgeGrid inside the local dashboard, keep configuration outside the rep
 - Fedora Crash Doctor: a local quick scan completed (schema v1, 1 critical, 4 warnings, 5 info). Its raw report was 20 MiB and contains private host evidence; the suite importer rejected it above its 16 MiB safety limit. A compact schema fixture is covered by tests. Do not commit the raw report.
 - Windows Doctor: schema v1/v2 fixture tests pass. No actual Windows Doctor export was available locally.
 - Mac Doctor: basic local baseline is Linux-only here; no physical Mac scan was run. Windows/macOS diagnostic coverage remains unverified.
-- Automated browser workflow on the preceding commit passed in Chromium, Firefox and WebKit. Local Playwright passed Chromium and Firefox at 390px and 1280px; WebKit could not launch on Fedora because Playwright's Ubuntu build requires older ICU/WOFF2/JPEG/WebP/FFI libraries. Rerun CI after this change.
+- Automated browser workflow passed on commit `70360eb` in Chromium, Firefox and WebKit. Local Playwright passed Chromium and Firefox at 390px and 1280px; WebKit could not launch on Fedora because Playwright's Ubuntu build requires older ICU/WOFF2/JPEG/WebP/FFI libraries.
 - Full Node suite: 20/20 pass after changing Skein TypeScript stripping to Node's supported `mode: strip`.
 
 Remaining live gates: bring one authorised ForgeGrid worker online through its owner-managed service; capture/import an actual Windows Doctor report; provide a bounded, redacted Fedora report or raise the explicit importer limit after review; run Mac Doctor on physical macOS; start the existing AutoPatch loopback service if it is meant to be active. No remote computer was modified.
