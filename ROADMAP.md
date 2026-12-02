@@ -27,6 +27,10 @@ Foundation: shared deterministic CLI and documented heuristics. No scores are pr
 
 See [evidence audit](research/2026-12-02-ai-slop-gap-audit.md) and [non-executable candidate register](research/candidate-vocabulary.json). These supplement rather than replace existing tasks. IDs remain stable; no item below is claimed implemented.
 
+## Integration verification update — 2 December 2026
+
+The local CLI suite passes 20/20 after the Node 26 Skein runner fix. Chromium and Firefox desktop/mobile checks pass locally; WebKit desktop/mobile passed in CI on the prior source revision, while the latest pushed revision is awaiting CI. Action1 inventory is live-read verified (1 organisation, 19 endpoints); ForgeGrid's pinned/authenticated read is live verified (12 workers, 0 online). No worker was started remotely and no distributed job was submitted. AutoPatch loopback is unavailable; Fedora Doctor completed a local quick scan but its 20 MiB private report exceeded the importer's 16 MiB limit; actual Windows Doctor export and physical Mac Doctor evidence are unavailable. See [Control Centre live verification record](docs/CONTROL-CENTRE.md#live-verification-record--2-december-2026) for commands, limitations, and exact remaining gates. Catalogue entries marked `candidate` still require individual provenance, licence, dependency, safety and value review before integration.
+
 | ID | Priority | Deliverable and acceptance evidence |
 |---|---|---|
 | AS-R01 | P0 | Versioned genre/model corpus with rights manifest, prompt/author-disjoint splits, counts, licences and baseline statistics. |
