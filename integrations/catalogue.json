@@ -16,7 +16,10 @@
       "url": "https://github.com/bdouble/anti-slop",
       "domain": "writing",
       "status": "vendored",
-      "description": "Pinned Node linter and patterns; own scores and findings."
+      "description": "Pinned Node linter and patterns; own scores and findings.",
+      "license": "MIT",
+      "license_source": "vendor/bdouble/LICENSE",
+      "license_reviewed": "2026-12-02"
     },
     {
       "id": "design-antislop",
@@ -24,7 +27,10 @@
       "url": "https://github.com/cschuman/design-antislop",
       "domain": "design/code",
       "status": "vendored",
-      "description": "Pinned Python scanner; UX, visual, copy and code signatures."
+      "description": "Pinned Python scanner; UX, visual, copy and code signatures.",
+      "license": "MIT",
+      "license_source": "GitHub repository license metadata",
+      "license_reviewed": "2026-12-02"
     },
     {
       "id": "skein",
@@ -32,7 +38,10 @@
       "url": "https://github.com/SkeinLLC/anti-slop",
       "domain": "writing",
       "status": "vendored",
-      "description": "Pinned MIT rule engine; default preset, structural and vocabulary findings."
+      "description": "Pinned MIT rule engine; default preset, structural and vocabulary findings.",
+      "license": "MIT",
+      "license_source": "vendor/skein/LICENSE",
+      "license_reviewed": "2026-12-02"
     },
     {
       "id": "defluff",
@@ -40,7 +49,10 @@
       "url": "https://github.com/ahmedak/defluff",
       "domain": "writing",
       "status": "optional-cli",
-      "description": "Explicit local defluff CLI with project overlay disabled; single prose file."
+      "description": "Explicit local defluff CLI with project overlay disabled; single prose file.",
+      "license": "MIT",
+      "license_source": "GitHub repository license metadata",
+      "license_reviewed": "2026-12-02"
     },
     {
       "id": "dislop",
@@ -48,7 +60,10 @@
       "url": "https://github.com/dislop-ai/dislop",
       "domain": "writing/design",
       "status": "optional-cli",
-      "description": "Deterministic check only; isolated draft, disabled LLM/worklog; pinned source tested in CI."
+      "description": "Deterministic check only; isolated draft, disabled LLM/worklog; pinned source tested in CI.",
+      "license": "Apache-2.0",
+      "license_source": "GitHub repository license metadata",
+      "license_reviewed": "2026-12-02"
     },
     {
       "id": "slop-forensics",
@@ -56,7 +71,10 @@
       "url": "https://github.com/sam-paech/slop-forensics",
       "domain": "research",
       "status": "candidate",
-      "description": "MIT; derive model-specific lexical frequencies."
+      "description": "MIT; derive model-specific lexical frequencies.",
+      "license": "MIT",
+      "license_source": "GitHub repository license metadata",
+      "license_reviewed": "2026-12-02"
     },
     {
       "id": "antislop-sampler",
@@ -64,7 +82,10 @@
       "url": "https://github.com/sam-paech/antislop-sampler",
       "domain": "generation",
       "status": "candidate",
-      "description": "Apache-2.0; backtracking sampler; model compatibility and output quality testing required."
+      "description": "Apache-2.0; backtracking sampler; model compatibility and output quality testing required.",
+      "license": "Apache-2.0",
+      "license_source": "GitHub repository license metadata",
+      "license_reviewed": "2026-12-02"
     },
     {
       "id": "auto-antislop",
@@ -72,7 +93,10 @@
       "url": "https://github.com/sam-paech/auto-antislop",
       "domain": "generation",
       "status": "candidate",
-      "description": "Iterative preference data; licence/data/compute review needed."
+      "description": "No root licence file surfaced; rights, data and compute review required before any use.",
+      "license": "NOASSERTION",
+      "license_source": "No root license file surfaced in the upstream repository; rights clarification required.",
+      "license_reviewed": "2026-12-02"
     },
     {
       "id": "vale-agent-prose",
@@ -80,7 +104,10 @@
       "url": "https://github.com/dteirney/vale-agent-prose",
       "domain": "writing",
       "status": "candidate",
-      "description": "Rule bundle; check individual package licences."
+      "description": "Upstream LICENSE includes a Commons Clause condition; not adopted pending legal/commercial-use review.",
+      "license": "Commons-Clause-Condition-v1.0",
+      "license_source": "https://github.com/dteirney/vale-agent-prose/blob/main/LICENSE",
+      "license_reviewed": "2026-12-02"
     },
     {
       "id": "avoid-ai-writing",
@@ -88,7 +115,10 @@
       "url": "https://github.com/conorbronsdon/avoid-ai-writing",
       "domain": "writing",
       "status": "candidate",
-      "description": "Already has attributed adaptations in vendored bdouble; assess incremental value."
+      "description": "Already has attributed adaptations in vendored bdouble; assess incremental value.",
+      "license": "MIT",
+      "license_source": "GitHub repository license metadata",
+      "license_reviewed": "2026-12-02"
     },
     {
       "id": "slopstop",
@@ -96,7 +126,10 @@
       "url": "https://github.com/gia-uh/slopstop",
       "domain": "research",
       "status": "candidate",
-      "description": "Editing research, review before reuse."
+      "description": "Editing research, review before reuse.",
+      "license": "MIT",
+      "license_source": "GitHub repository license metadata",
+      "license_reviewed": "2026-12-02"
     },
     {
       "id": "anti-ai-slop",
@@ -104,7 +137,10 @@
       "url": "https://github.com/muris11/anti-ai-slop",
       "domain": "design",
       "status": "candidate",
-      "description": "MIT; design and agent rules."
+      "description": "MIT; design and agent rules.",
+      "license": "MIT",
+      "license_source": "GitHub repository license metadata",
+      "license_reviewed": "2026-12-02"
     },
     {
       "id": "miqdad",
@@ -112,7 +148,10 @@
       "url": "https://github.com/miqdadbadjuber/anti-slop",
       "domain": "design",
       "status": "candidate",
-      "description": "MIT; design, accessibility and copy."
+      "description": "MIT; design, accessibility and copy.",
+      "license": "MIT",
+      "license_source": "GitHub repository license metadata",
+      "license_reviewed": "2026-12-02"
     },
     {
       "id": "oxlint-anti-slop",
@@ -120,7 +159,10 @@
       "url": "https://github.com/dmmulroy/anti-slop",
       "domain": "code",
       "status": "candidate",
-      "description": "MIT; opinionated JS/TS rules, integrate per project."
+      "description": "MIT; opinionated JS/TS rules, integrate per project.",
+      "license": "MIT",
+      "license_source": "GitHub repository license metadata",
+      "license_reviewed": "2026-12-02"
     },
     {
       "id": "slop-audit",
@@ -128,7 +170,10 @@
       "url": "https://github.com/openhonest/slop-audit",
       "domain": "code",
       "status": "candidate",
-      "description": "Apache-2.0; finite-testability indicators; claims require validation."
+      "description": "Apache-2.0; finite-testability indicators; claims require validation.",
+      "license": "Apache-2.0",
+      "license_source": "GitHub repository license metadata",
+      "license_reviewed": "2026-12-02"
     },
     {
       "id": "vernsg",
@@ -136,7 +181,10 @@
       "url": "https://github.com/VernSG/anti-slop",
       "domain": "code",
       "status": "candidate",
-      "description": "PR description and commit writing; do not auto-close contributions."
+      "description": "PR description and commit writing; do not auto-close contributions.",
+      "license": "MIT",
+      "license_source": "GitHub repository license metadata",
+      "license_reviewed": "2026-12-02"
     },
     {
       "id": "vale",
@@ -144,7 +192,10 @@
       "url": "https://github.com/vale-cli/vale",
       "domain": "writing",
       "status": "optional-cli",
-      "description": "Use locally installed Vale, configuration owned by project."
+      "description": "Use locally installed Vale, configuration owned by project.",
+      "license": "MIT",
+      "license_source": "GitHub repository license metadata",
+      "license_reviewed": "2026-12-02"
     },
     {
       "id": "ruff",
@@ -152,7 +203,10 @@
       "url": "https://github.com/astral-sh/ruff",
       "domain": "code",
       "status": "optional-cli",
-      "description": "Use locally installed Ruff check, no fix flags."
+      "description": "Use locally installed Ruff check, no fix flags.",
+      "license": "MIT",
+      "license_source": "GitHub repository license metadata",
+      "license_reviewed": "2026-12-02"
     },
     {
       "id": "jscpd",
@@ -160,7 +214,10 @@
       "url": "https://github.com/kucherenko/jscpd",
       "domain": "code",
       "status": "candidate",
-      "description": "Duplicate code; machine-readable reports and language coverage."
+      "description": "Duplicate code; machine-readable reports and language coverage.",
+      "license": "MIT",
+      "license_source": "GitHub repository license metadata",
+      "license_reviewed": "2026-12-02"
     },
     {
       "id": "lychee",
@@ -168,7 +225,10 @@
       "url": "https://github.com/lycheeverse/lychee",
       "domain": "links",
       "status": "candidate",
-      "description": "Link checks may contact external sites; explicit approval, private URL exclusion."
+      "description": "Link checks may contact external sites; explicit approval, private URL exclusion.",
+      "license": "Apache-2.0",
+      "license_source": "GitHub repository license metadata",
+      "license_reviewed": "2026-12-02"
     },
     {
       "id": "osquery",
@@ -176,7 +236,10 @@
       "url": "https://github.com/osquery/osquery",
       "domain": "diagnostics",
       "status": "candidate",
-      "description": "Cross-platform host inventory; narrowly approved read-only queries."
+      "description": "Dual-licensed; host inventory needs a narrowly approved read-only query scope before adoption.",
+      "license": "Apache-2.0 OR GPL-2.0-only",
+      "license_source": "https://github.com/osquery/osquery/blob/master/LICENSE",
+      "license_reviewed": "2026-12-02"
     },
     {
       "id": "gitleaks",
@@ -184,7 +247,12 @@
       "url": "https://github.com/gitleaks/gitleaks",
       "domain": "security",
       "status": "candidate",
-      "description": "Secret scanning; redact evidence, review licence restrictions."
+      "description": "MIT CLI; secret output needs redaction. The official GitHub Action has separate organization license terms; do not adopt that Action.",
+      "license": "MIT",
+      "license_source": "https://github.com/gitleaks/gitleaks/blob/master/LICENSE",
+      "license_reviewed": "2026-12-02",
+      "action_license": "The official GitHub Action has a separate EULA and requires a license key for organization-owned repositories; no Action integration.",
+      "action_license_source": "https://github.com/gitleaks/gitleaks-action/blob/master/LICENSE.txt"
     },
     {
       "id": "trivy",
@@ -192,7 +260,10 @@
       "url": "https://github.com/aquasecurity/trivy",
       "domain": "security",
       "status": "candidate",
-      "description": "Vulnerability and configuration scans; database freshness matters."
+      "description": "Apache-2.0; define a repository/image target and vulnerability database/network/output policy before adoption.",
+      "license": "Apache-2.0",
+      "license_source": "https://github.com/aquasecurity/trivy/blob/main/LICENSE",
+      "license_reviewed": "2026-12-02"
     },
     {
       "id": "forgegrid",
@@ -266,5 +337,11 @@
       "status": "handoff",
       "description": "No installation or gateway startup through this suite."
     }
-  ]
+  ],
+  "license_review": {
+    "as_of": "2026-12-02",
+    "scope": "Repository-level license metadata for candidate, optional CLI and vendored tools; integrated source notices and licenses are retained in vendor directories and external-sources.json.",
+    "method": "GitHub repository license metadata plus direct inspection of vendored LICENSE files and upstream root license text where metadata was NOASSERTION.",
+    "limits": "This is not a legal opinion or transitive dependency SBOM. Distinct GitHub Actions terms are recorded separately from the scanner CLI license."
+  }
 }
