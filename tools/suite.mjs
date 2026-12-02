@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import {spawnSync} from 'node:child_process';
 import {readFileSync,statSync,realpathSync,existsSync} from 'node:fs';
-import {resolve,extname} from 'node:path';
+import {resolve,extname,dirname} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import os from 'node:os';
 import {get} from 'node:http';
@@ -25,7 +25,11 @@ export function scan(target,optional=[]){
   if(results['slop-index'].exit===2)results['slop-index']={status:'skipped',reason:'No eligible prose or input error; run CLI separately to distinguish'};
   results.bdouble=prose||st.isFile()&&/\.html?$/i.test(p)?invoke(process.execPath,[file('vendor/bdouble/slop-lint.mjs'),p,'--json'],{accepted:[0,1]}):skip('Select one Markdown, text or HTML file for this engine');
   const python=process.platform==='win32'?'python':'python3';
-  results['design-antislop']=invoke(python,['-I','-X','utf8',file('vendor/design-antislop/slopcheck'),p,'--json'],{accepted:[0,1,2]});
+  // Upstream display_path uses os.path.relpath; Windows cannot relativise across drives.
+  // Run from the selected target's own volume, retaining upstream source byte-for-byte.
+  const designBase=st.isDirectory()?p:dirname(p);
+  results['design-antislop']=invoke(python,['-I','-X','utf8',file('vendor/design-antislop/slopcheck'),p,'--json'],{accepted:[0,1,2],cwd:designBase});
+  if(results['design-antislop'].status==='observed')results['design-antislop'].reportBase=designBase;
   if(results['design-antislop'].report?.scanned===0)results['design-antislop']={status:'skipped',reason:'No eligible design/code/copy files'};
   for(const id of optional){
     if(id==='vale')results.vale=invoke('vale',['--output=JSON',p],{accepted:[0,1]});
