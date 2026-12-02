@@ -15,7 +15,7 @@ Foundation: shared deterministic CLI and documented heuristics. No scores are pr
 - [ ] Originality review: character motivations, distinct voices, consequential choices, repetition, semantic similarity and human rubric. Do not conflate style with plagiarism.
 - [ ] Code quality: AST-based empty implementations, mocked success, TODO/stub paths, duplicate logic, overengineering; distinguish test fixtures. Require runtime evidence, no invented pass.
 - [ ] UI quality: accessibility, screenshots at real widths, interaction tests, generic visual patterns; human review rather than automatic aesthetic verdict.
-- [ ] Reusable GitHub Action pinned to version, changed-file mode, advisory first, per-project ratchet and machine-readable findings. The pinned advisory has passed pilots on Campaign Copilot, DadLAN, JoshMemory and a bounded two-document ResearchAtlas pilot; changed-file mode, a per-project ratchet and further portfolio opt-ins remain open.
+- [ ] Reusable GitHub Action pinned to version, changed-file mode, advisory first, per-project ratchet and machine-readable findings. The pinned advisory has passed pilots on Campaign Copilot, DadLAN, JoshMemory, a bounded two-document ResearchAtlas pilot, Fedora Crash Doctor, AutoPatch and Action1; changed-file mode, a per-project ratchet and further portfolio opt-ins remain open.
 
 ## P2 — product
 - [ ] Browser-only paste/upload scanner using same core engine; no upload or retention by default; test desktop/mobile, keyboard and accessibility.
