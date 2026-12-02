@@ -73,3 +73,5 @@ For ForgeGrid, run on an authorised machine that can reach the coordinator:
 npm run suite -- forgegrid https://COORDINATOR:8080 /private/path/coordinator-public-cert.pem SHA256_FINGERPRINT
 ```
 Use the existing coordinator's independently obtained certificate fingerprint (64 hex characters) and public certificate only; never copy its private key. This verifies TLS with the supplied certificate and exact pin, checks the coordinator-reported fingerprint, reads only status and workers, and emits aggregate worker counts. No jobs, logs or mutations. No default fleet addresses. If the certificate or API differs, it fails closed. Live host verification still requires access to your network. macOS and Windows physical-device evidence remains unverified. No private reports committed.
+
+The bridge regression tests use temporary synthetic HTTPS and HTTP servers, with a generated disposable certificate, and verify correct reads, mismatched pin rejection, no redirects, and no disclosure of identifiers. This is not a test of the actual household fleet. Browser CI uses Ubuntu 24.04 because the pinned Playwright version cannot install browsers on the new Ubuntu 26.04 runner.
