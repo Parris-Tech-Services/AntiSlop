@@ -1,0 +1,13 @@
+project: AntiSlop
+tasks:
+  quality-smoke:
+    description: Run a synthetic local quality scan and export evidence; no live host access
+    requirements:
+      min_ram_gb: 2
+      min_cores: 1
+    execution:
+      profile: node
+      args: ["tools/forgegrid-smoke.mjs"]
+      timeout_seconds: 120
+    artefacts:
+      - "artifacts/quality-smoke.json"

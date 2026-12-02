@@ -4,11 +4,12 @@ import {readFileSync,statSync,realpathSync,existsSync} from 'node:fs';
 import {resolve,extname} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import os from 'node:os';
+import {get} from 'node:http';
 const root=fileURLToPath(new URL('../',import.meta.url));
 export const catalogue=JSON.parse(readFileSync(new URL('../integrations/catalogue.json',import.meta.url),'utf8'));
 const file=p=>resolve(root,p);
 const now=()=>new Date().toISOString();
-const env=()=>Object.fromEntries(Object.entries(process.env).filter(([k])=>['PATH','Path','PATHEXT','SYSTEMROOT','SystemRoot','WINDIR','HOME','USERPROFILE','TEMP','TMP','TMPDIR','LANG','LC_ALL'].includes(k)));
+const env=()=>Object.fromEntries(Object.entries(process.env).filter(([k])=>['PATH','PATHEXT','SYSTEMROOT','WINDIR','HOME','USERPROFILE','TEMP','TMP','TMPDIR','LANG','LC_ALL'].includes(k.toUpperCase())));
 function invoke(cmd,args,{cwd=root,accepted=[0],timeout=60000}={}){
   const r=spawnSync(cmd,args,{cwd,env:env(),encoding:'utf8',timeout,maxBuffer:16*1024*1024,windowsHide:true,shell:false});
   if(r.error) return {status:r.error.code==='ENOENT'?'unavailable':'error',exit:r.status??null,reason:r.error.code??'execution-error'};
@@ -24,7 +25,7 @@ export function scan(target,optional=[]){
   if(results['slop-index'].exit===2)results['slop-index']={status:'skipped',reason:'No eligible prose or input error; run CLI separately to distinguish'};
   results.bdouble=prose||st.isFile()&&/\.html?$/i.test(p)?invoke(process.execPath,[file('vendor/bdouble/slop-lint.mjs'),p,'--json'],{accepted:[0,1]}):skip('Select one Markdown, text or HTML file for this engine');
   const python=process.platform==='win32'?'python':'python3';
-  results['design-antislop']=invoke(python,[file('vendor/design-antislop/slopcheck'),p,'--json'],{accepted:[0,1,2]});
+  results['design-antislop']=invoke(python,['-I','-X','utf8',file('vendor/design-antislop/slopcheck'),p,'--json'],{accepted:[0,1,2]});
   if(results['design-antislop'].report?.scanned===0)results['design-antislop']={status:'skipped',reason:'No eligible design/code/copy files'};
   for(const id of optional){
     if(id==='vale')results.vale=invoke('vale',['--output=JSON',p],{accepted:[0,1]});
@@ -52,14 +53,44 @@ export function importReport(id,data){
     const counts={};for(const k of ['critical','warning','info']){const n=data.counts[k];if(!Number.isSafeInteger(n)||n<0)throw Error('Invalid count');counts[k]=n;}
     summary={...summary,mode:data.metadata.mode,counts,findings:data.findings.length,checkCount:Object.keys(data.checks).length};
   }
-  return {schema_version:1,kind:'provider-import',generated:now(),provider:id,summary,limitations:['Local user-supplied report; authenticity, freshness and completeness not verified. Raw logs and device identifiers not copied. Other providers currently expose only a generic receipt, not parsed diagnostics.']};
+  if(id==='windows-doctor'){
+    const getField=(obj,key)=>obj?.[key]??obj?.[key[0].toLowerCase()+key.slice(1)];
+    const schema=getField(data,'SchemaVersion'),findings=getField(data,'Findings'),coverage=getField(data,'Coverage');
+    if(!['1.0','2.0'].includes(schema)||!Array.isArray(findings)||!coverage||typeof coverage!=='object')throw Error('Unsupported Windows Doctor full report');
+    const counts={critical:0,high:0,medium:0,low:0,info:0,unknown:0};
+    for(const f of findings){const level=String(getField(f,'Severity')??'').toLowerCase();counts[Object.hasOwn(counts,level)?level:'unknown']++;}
+    const pct=getField(coverage,'Percent');
+    summary={...summary,sourceSchema:schema,counts,findings:findings.length,coveragePercent:typeof pct==='number'&&Number.isFinite(pct)&&pct>=0&&pct<=100?pct:null};
+  }
+  if(id==='autopatch'){
+    const classes=['windows','macos','linux','android','ios'],states=['pass','fail','unknown'],severities=['critical','high','medium','low','info'];
+    if(data.schema_version!==1||!classes.includes(data.device?.class)||!Array.isArray(data.checks)||!data.updates||typeof data.updates!=='object')throw Error('Unsupported AutoPatch status');
+    const counts={pass:0,fail:0,unknown:0};let total=0,earned=0,measured=0;const weights={critical:5,high:3,medium:2,low:1,info:0};
+    const seen=new Set();
+    for(const c of data.checks){if(!c||typeof c.id!=='string'||!c.id||seen.has(c.id)||!states.includes(c.state)||!severities.includes(c.severity))throw Error('Invalid or duplicate AutoPatch check');seen.add(c.id);counts[c.state]++;const w=weights[c.severity];total+=w;if(c.state==='pass')earned+=w;if(c.state!=='unknown')measured+=w;}
+    const intOrNull=n=>Number.isSafeInteger(n)&&n>=0?n:null;
+    summary={...summary,deviceClass:data.device.class,counts,postureScore:total&&measured?Math.round(100*earned/total):null,pendingSecurity:intOrNull(data.updates.pending_security),pendingTotal:intOrNull(data.updates.pending_total),rebootRequired:typeof data.updates.reboot_required==='boolean'?data.updates.reboot_required:null,patchAuthority:'not granted'};
+  }
+  return {schema_version:1,kind:'provider-import',generated:now(),provider:id,summary,limitations:['Local user-supplied report; authenticity, freshness and completeness not verified. Raw logs and device identifiers not copied. Providers without typed parsers expose only a generic receipt, not parsed diagnostics.']};
 }
-function main(argv){
+// Fixed loopback GET only. No redirects, user-supplied hosts, POST, cookies or credentials.
+export function readAutoPatch(){
+  return new Promise((resolve,reject)=>{
+    const request=get('http://127.0.0.1:8765/status.json',{headers:{Accept:'application/json'},agent:false},res=>{
+      if(res.statusCode!==200){res.resume();reject(Error('AutoPatch status not available'));return;}
+      const chunks=[];let size=0;res.on('data',chunk=>{size+=chunk.length;if(size>2*1024*1024){request.destroy(Error('AutoPatch status too large'));return;}chunks.push(chunk);});
+      res.on('error',reject);res.on('end',()=>{try{resolve(importReport('autopatch',JSON.parse(Buffer.concat(chunks).toString('utf8'))));}catch(e){reject(e);}});
+    });
+    const deadline=setTimeout(()=>request.destroy(Error('AutoPatch loopback request timed out')),5000);request.on('close',()=>clearTimeout(deadline));request.on('error',reject);
+  });
+}
+async function main(argv){
   const [action,arg,...rest]=argv;
   if(action==='catalogue'&&!arg)return catalogue;
   if(action==='scan'&&arg)return scan(arg,rest);
   if(action==='doctor'&&!arg)return localDoctor();
-  if(action==='import'&&arg&&rest.length===1){const p=rest[0];if(statSync(p).size>16*1024*1024)throw Error('Report too large');return importReport(arg,JSON.parse(readFileSync(p,'utf8')));}
-  throw Error('Usage: suite catalogue | scan <trusted-path> [vale] [ruff] | doctor | import <provider-id> <report.json>');
+  if(action==='autopatch'&&!arg)return readAutoPatch();
+  if(action==='import'&&arg&&rest.length===1){const p=rest[0];if(statSync(p).size>16*1024*1024)throw Error('Report too large');return importReport(arg,JSON.parse(readFileSync(p,'utf8').replace(/^\uFEFF/,'')));}
+  throw Error('Usage: suite catalogue | scan <trusted-path> [vale] [ruff] | doctor | autopatch | import <provider-id> <report.json>');
 }
-if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){try{const r=main(process.argv.slice(2));console.log(JSON.stringify(r,null,2));if(r.results&&Object.values(r.results).some(v=>v.status==='error'))process.exitCode=2;}catch(e){console.error(e.message);process.exitCode=2;}}
+if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){try{const r=await main(process.argv.slice(2));console.log(JSON.stringify(r,null,2));if(r.results&&Object.values(r.results).some(v=>v.status==='error'))process.exitCode=2;}catch(e){console.error(e.message);process.exitCode=2;}}

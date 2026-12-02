@@ -200,15 +200,15 @@
       "url": "https://github.com/Parris-Tech-Services/ForgeGrid",
       "domain": "fleet",
       "status": "handoff",
-      "description": "Worker scheduler owns execution; run suite as an explicit job, no automatic submit."
+      "description": "Compatible node execution manifest for a synthetic smoke job; live submission not yet verified."
     },
     {
       "id": "autopatch",
       "name": "AutoPatch",
       "url": "https://github.com/Parris-Tech-Services/autopatch-windows",
       "domain": "patching",
-      "status": "handoff",
-      "description": "Read-only posture; local authorised patch policy stays upstream."
+      "status": "report-import",
+      "description": "Typed v1 status summary from JSON or explicit fixed loopback GET. No patch authority."
     },
     {
       "id": "fedora-doctor",
@@ -223,8 +223,8 @@
       "name": "Windows Doctor",
       "url": "https://github.com/Parris-Tech-Services/hprobooktroubleshoot",
       "domain": "diagnostics",
-      "status": "handoff",
-      "description": "Upstream WindowsCrashDoctor desktop and JSON export; generic report import pending specific schema."
+      "status": "report-import",
+      "description": "Typed v1/v2 full report summary; findings by severity and coverage; no raw evidence."
     },
     {
       "id": "mac-doctor",

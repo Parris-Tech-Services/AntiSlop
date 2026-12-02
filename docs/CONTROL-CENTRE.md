@@ -13,6 +13,9 @@ npm run suite -- scan /path/to/trusted-draft.md > quality.json
 npm run suite -- scan /path/to/trusted-project > quality.json
 npm run suite -- doctor > local-doctor.json
 npm run suite -- import fedora-doctor /path/to/scan.json > fedora-summary.json
+npm run suite -- import windows-doctor /path/to/crash-doctor-report.json > windows-summary.json
+npm run suite -- import autopatch /path/to/status.json > autopatch-summary.json
+npm run suite -- autopatch > autopatch-summary.json
 ```
 
 Optional explicitly installed local tools: append `vale` or `ruff` to the scan command. No install or fix flags. On Windows Python must resolve as python, elsewhere python3. Keep JSON files outside version control. Open dashboard/index.html directly in a browser, then choose one report. The dashboard is static and offline; repository links navigate externally only when clicked. It does not submit work or show live fleet status.
@@ -21,10 +24,10 @@ Optional explicitly installed local tools: append `vale` or `ruff` to the scan c
 
 | Program | Source / evidence | Current bridge |
 |---|---|---|
-| ForgeGrid | [README](https://github.com/Parris-Tech-Services/ForgeGrid/blob/f9da047eb3a76380948de94a70f46fb05b5c0a30/README.md) | Use suite CLI as an explicitly approved worker task on a trusted workspace. No coordinator API submission implemented. |
-| AutoPatch | [README](https://github.com/Parris-Tech-Services/autopatch-windows/blob/bb9ceac312780ae496d84db84ea2ac4e8a2faa96/README.md) | Link + generic JSON receipt only. Existing scanner/enrolment is read-only and owner verification is separate. Keep patch authority in its existing coordinator. |
+| ForgeGrid | [README](https://github.com/Parris-Tech-Services/ForgeGrid/blob/f9da047eb3a76380948de94a70f46fb05b5c0a30/README.md) | Use suite CLI as an explicitly approved worker task on a trusted workspace. A root forgegrid.yaml uses the current manifest execution.profile/args schema and the node profile; synthetic smoke job only. No coordinator API submission or live worker test yet. |
+| AutoPatch | [README](https://github.com/Parris-Tech-Services/autopatch-windows/blob/bb9ceac312780ae496d84db84ea2ac4e8a2faa96/README.md) | Typed v1 report import and explicit GET to 127.0.0.1:8765/status.json (no redirects). The existing scanner must be running; no other hosts or endpoints. Existing scanner/enrolment is read-only and owner verification is separate. Keep patch authority in its existing coordinator. |
 | Fedora Crash Doctor | [CLI and report schema](https://github.com/Parris-Tech-Services/FedoraCrashDoctor/blob/6cd61a92235d43e32f75b12cfc9eee2b67260ed1/schema/report.schema.json) | Run upstream `python3 fedora_crash_doctor.py --cli --scan --mode quick --output scan.json` on your authorised machine. Import v1 counts, mode, findings/check counts; shape checks only, no raw logs. |
-| Windows Doctor | [canonical repo](https://github.com/Parris-Tech-Services/hprobooktroubleshoot) | Desktop app and diagnostic ZIP/JSON export. Generic report receipt, not yet a typed Windows parser. |
+| Windows Doctor | [canonical repo](https://github.com/Parris-Tech-Services/hprobooktroubleshoot) | Desktop app and diagnostic ZIP/JSON export. Typed full report summary for source schema 1.0/2.0, Pascal/camel case and UTF-8 BOM; coverage and severity counts, no raw paths. |
 | Mac Doctor | no existing repo located | New baseline in suite: OS, CPU/memory, uptime and macOS read-only sw_vers/FileVault/SIP probes. Not a full crash doctor. |
 | DadLAN, Action1, Disk Cleanup, Hermes | links in catalogue | Navigation and generic report receipts only; no remote commands or installer execution. |
 
@@ -43,9 +46,16 @@ See [catalogue](../integrations/catalogue.json) and [vendored source manifest](.
 - [ ] Validate optional Vale/Ruff with real pinned installs; add per-tool output schemas and evidence coverage.
 - [ ] Import Skein, defluff, dislop, slop-forensics and other catalogue candidates after exact licence/code review; deduplicate rules, preserve provenance and test false positives.
 - [ ] Verify ForgeGrid job submission/worker output contract in isolated fleet; authenticate signed report transport, no secrets in jobs.
-- [ ] Add Windows Doctor typed adapter after checking actual exported schema; validate on Windows VM.
+- [ ] Validate typed Windows Doctor adapter against actual exported reports on an authorised Windows VM; synthetic contract tests only.
 - [ ] Add Mac Doctor crash reports, storage/SMART, unified logs, battery, thermal and software update checks with consent and privacy review; test on physical Mac.
-- [ ] Integrate AutoPatch actual posture schema and owner approval/recovery gate. Do not activate automatic changes.
+- [ ] Validate AutoPatch v1 status and loopback GET against the actual authorised local app; integrate owner approval/recovery gate only through its existing controller. Do not activate automatic changes.
 - [ ] Add private fleet/config overlay, identity matching, expiry, evidence signatures and role-based auth.
 - [ ] Add dashboard structured summaries, persistent local history with opt-in retention, safe redaction and real browser tests.
 - [ ] Add signed installers, supply-chain audit, SBOM, platform tests and independent verification. Do not claim full cross-platform deployment.
+
+
+### Source contracts reviewed
+
+- [ForgeGrid strict manifest parser](https://github.com/Parris-Tech-Services/ForgeGrid/blob/f9da047eb3a76380948de94a70f46fb05b5c0a30/internal/manifest/manifest.go) and [execution profiles](https://github.com/Parris-Tech-Services/ForgeGrid/blob/f9da047eb3a76380948de94a70f46fb05b5c0a30/internal/execution/profile.go). The older example uses obsolete commands fields; our manifest uses execution.profile and execution.args. 
+- [Windows full report model](https://github.com/Parris-Tech-Services/hprobooktroubleshoot/blob/main/desktop/WindowsCrashDoctor.App/Models/DiagnosticModels.cs), [analysis script](https://github.com/Parris-Tech-Services/hprobooktroubleshoot/blob/main/windows-crash-doctor/CrashDoctor.psm1).
+- [AutoPatch shared contract](https://github.com/Parris-Tech-Services/autopatch-windows/blob/bb9ceac312780ae496d84db84ea2ac4e8a2faa96/device_status.py) and [loopback server](https://github.com/Parris-Tech-Services/autopatch-windows/blob/bb9ceac312780ae496d84db84ea2ac4e8a2faa96/server.py). The summary is unverified and never grants patch permission; a declining pending count is not proof of CVE remediation.

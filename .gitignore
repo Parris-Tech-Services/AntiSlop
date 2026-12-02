@@ -4,3 +4,6 @@ quality.json
 local-doctor.json
 fedora-summary.json
 private-reports/
+windows-summary.json
+autopatch-summary.json
+artifacts/
