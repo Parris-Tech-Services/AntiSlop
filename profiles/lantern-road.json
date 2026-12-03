@@ -29,12 +29,16 @@
     "Thorne",
     "Cassian",
     "Isolde",
-    "Nova"
+    "Nova",
+    "Maya"
   ],
   "slop_budget": {
     "median_max": 5,
     "file_max": 15
   },
   "source": "https://github.com/Parris-Tech-Services/lantern-road/blob/main/docs/VOICE-BIBLE.md#7-slop-and-quality-rules",
-  "note": "Name checks and hard banned-word enforcement are roadmap items; this reference profile is not yet executable."
+  "note": "Name checks and hard banned-word enforcement are roadmap items; this reference profile is not yet executable.",
+  "watchlist_names_notes": {
+    "Maya": "Added at Josh's direction, 3 December 2026: treated as an AI-slop red flag. Also appears in research/candidate-vocabulary.json (fiction/additional/names)."
+  }
 }
