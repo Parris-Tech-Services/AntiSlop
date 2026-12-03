@@ -19,3 +19,5 @@ test('headings scored, fenced code masked',t=>{const {file}=fixture(t,'# Evidenc
 test('waiver explicit and reported',t=>{const {file,dir}=fixture(t,'The beacon lit the shore.');const allow=join(dir,'allow.json');writeFileSync(allow,JSON.stringify({allow:[{cat:'words',label:'beacon',reason:'Actual lighthouse signal'}]}));const d=report(file,'--min-words','1','--allow',allow).documents[0];assert.equal(d.score,0);assert.equal(d.waived[0].hits,1);});
 test('overlapping targets count once',t=>{const {file,dir}=fixture(t,'The door stuck.');assert.equal(report(file,dir,'--min-words','1').corpus.files,1);});
 test('no default targets',()=>{assert.notEqual(run().status,0);});
+test('--- dividers are not front matter',t=>{const {file}=fixture(t,'The door stuck.\n\n---\n\nWe delve into the old mine.\n\n---\n\nSam fetched a hammer.\n');assert.equal(report(file,'--min-words','1').documents[0].counts.words,1);});
+test('real front matter is still masked',t=>{const {file}=fixture(t,'---\ntitle: delve\n---\nThe door stuck. Sam fetched a hammer.\n');assert.equal(report(file,'--min-words','1').documents[0].counts.words??0,0);});

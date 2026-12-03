@@ -38,7 +38,7 @@ function maskMarkdown(src) {
     while ((m = rx.exec(src)) !== null) { if (m[0].length) spansList.push([m.index, m.index + m[0].length, m[1], m[2]]); } };
   const spansList = [];
   spans(/```[\s\S]*?```/);                                  // fenced code
-  spans(/^---\n[\s\S]*?\n---\n/m);                           // front matter
+  spans(/^---\r?\n[\s\S]*?\r?\n---\r?\n/);                   // front matter: only at the very start of the file, so --- dividers are scored
   spans(/^\s*\|[\s:|-]+\|\s*$/gm);                            // table delimiter rows
   spans(/^\s*#{1,6} .*$/gm);                                  // headings are labels
   spans(/`[^`\n]*`/);                                         // inline code
