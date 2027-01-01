@@ -30,12 +30,18 @@ export function macDiagnostics({full=false,run=spawnSync}={}){
     results.machineDoctor=probe('mdoctor',['check','--json'],{run,timeout:90000,json:true,accepted:[0,1,2]});
     results.smartDevices=probe('smartctl',['--scan'],{run,timeout:10000});
     if(results.smartDevices.status==='observed'){
-      const devices=[...new Set(results.smartDevices.output.split('\n').map(s=>s.match(/^\/dev\/disk\d+(?=\s|$)/)?.[0]).filter(Boolean))].slice(0,4);
-      for(const device of devices){
-        const p=probe('smartctl',['-a','-j',device],{run,timeout:10000,json:true,accepted:Array.from({length:256},(_,i)=>i)});
-        if(p.status==='observed'&&!p.report.smart_status)p.status='unknown';
-        results['smart-'+device.split('/').pop()]=p;
+      const devices=new Map();
+      for(const line of results.smartDevices.output.split('\n')){
+        const match=line.match(/^(\/dev\/disk\d+|IOService:\/[A-Za-z0-9_@,./:+-]+)(?:\s+-d\s+([A-Za-z0-9_,+-]+))?(?=\s|$)/);
+        if(match&&!devices.has(match[1]))devices.set(match[1],match[2]);
       }
+      let index=0;
+      for(const [device,type] of [...devices].slice(0,4)){
+        const p=probe('smartctl',['-a','-j',...(type?['-d',type]:[]),device],{run,timeout:10000,json:true,accepted:Array.from({length:256},(_,i)=>i)});
+        if(p.status==='observed'&&!p.report.smart_status)p.status='unknown';
+        results['smart-'+(device.startsWith('/dev/')?device.split('/').pop():'io-'+(++index))]=p;
+      }
+      if(!devices.size)results.smartDevices={...results.smartDevices,status:'unknown',reason:'No supported device identifiers found'};
     }
   }else{
     results.machineDoctor={status:'skipped',reason:'Explicit doctor --full only'};
