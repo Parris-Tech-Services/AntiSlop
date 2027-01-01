@@ -52,3 +52,16 @@ The owner approved consolidation into existing systems. [DadLAN Control Centre](
 ## Cross-repository advisory workflow
 
 The reusable workflow `.github/workflows/advisory.yml` runs a pinned shared Slop Index against explicitly selected project prose, with optional existing local rules and waivers. It emits aggregate counts, scores, commit and rule hashes only; no raw text or findings, no rewriting, no score gate, no secret inheritance. It fails on missing coverage or execution errors. Keep project-local quality gates until a deliberate, tested migration. Use a pinned workflow commit, manual or narrowly scoped triggers, and compare only like-for-like rule versions. See [Campaign Copilot](https://github.com/Parris-Tech-Services/campaign-copilot) for the pilot.
+
+## Mac Doctor (inventory #97)
+
+Existing read-only producer for DadLAN /systems; no separate repository, remote upload or automatic repair. Requires Node 22.15+ for the suite. Run on macOS, not Linux:
+
+```sh
+node tools/suite.mjs doctor
+node tools/suite.mjs doctor --full
+```
+
+The quick scan checks memory pressure, swap, VM counters, boot and physical disks, disk activity, thermal notifications and top processes. Full explicitly adds optional MIT [mdoctor](https://github.com/luongnv89/mdoctor) (`check --json` only) and GPL [smartmontools](https://www.smartmontools.org/) (`--scan`, `-a -j` only); install them separately from upstream. SMART may be unavailable on USB bridges or without privileges; missing is not healthy. Stats ([MIT](https://github.com/exelban/stats)) is an optional independent local menu-bar viewer; no remote account is required. No external code is vendored.
+
+Keep raw JSON private. To feed DadLAN, use its existing `tools/collect-report.mjs mac-doctor` with the configured private report directory. It invokes the quick scan and preserves the existing schema. Full reports are for explicit local review, not scheduled polling. The dashboard exposes receipt counts, not a full health verdict. Physical Intel iMac acceptance, historical comparisons and service-specific health are outstanding.

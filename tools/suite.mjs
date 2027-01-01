@@ -4,6 +4,7 @@ import {readFileSync,statSync,realpathSync,existsSync,mkdtempSync,writeFileSync,
 import {resolve,extname,dirname,join} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import os from 'node:os';
+import {macDiagnostics} from './mac-diagnostics.mjs';
 import {get} from 'node:http';
 import {forgeGridStatus,readForgeGridLogin} from './forgegrid-read.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -62,7 +63,7 @@ export function scan(target,optional=[]){
   }
   return {schema_version:1,kind:'quality-suite',generated:now(),results,limitations:['Independent scores; no aggregate grade. Advisory only. Raw findings may contain excerpts; keep report private. Run only on trusted local files. Optional tools use project configuration.']};
 }
-export function localDoctor(){
+export function localDoctor({full=false}={}){
   const platform=os.platform();const results={system:{status:'observed',platform,release:os.release(),architecture:os.arch(),logicalCpus:os.cpus().length,totalMemoryBytes:os.totalmem(),freeMemoryBytes:os.freemem(),uptimeSeconds:os.uptime()}};
   if(platform==='darwin'){
     for(const [id,cmd,args] of [['version','/usr/bin/sw_vers',[]],['filevault','/usr/bin/fdesetup',['status']],['sip','/usr/bin/csrutil',['status']]]){
@@ -70,7 +71,8 @@ export function localDoctor(){
       results[id]=r.status===0?{status:'observed',output:r.stdout.trim()}:{status:'unknown',reason:r.error?.code??'not readable'};
     }
   }
-  return {schema_version:1,kind:'local-doctor',generated:now(),results,limitations:['Basic host baseline only; not a full health verdict. No elevation, updates, repairs or remote execution. Use the platform doctor for deeper diagnosis. macOS probes need validation on real hardware.']};
+  if(platform==='darwin')Object.assign(results,macDiagnostics({full}));
+  return {schema_version:1,kind:'local-doctor',generated:now(),results,limitations:['Observed diagnostics are not a full health verdict. No elevation, updates, repairs or remote execution. Raw results are private. macOS probes need validation on real hardware.']};
 }
 export function importReport(id,data){
   const entry=catalogue.tools.find(t=>t.id===id);if(!entry||!['report-import','handoff','built-in-basic'].includes(entry.status))throw Error('Unknown report provider');
@@ -134,10 +136,10 @@ async function main(argv){
   const [action,arg,...rest]=argv;
   if(action==='catalogue'&&!arg)return catalogue;
   if(action==='scan'&&arg)return scan(arg,rest);
-  if(action==='doctor'&&!arg)return localDoctor();
+  if(action==='doctor'&&(!arg||arg==='--full')&&!rest.length)return localDoctor({full:arg==='--full'});
   if(action==='autopatch'&&!arg)return readAutoPatch();
   if(action==='forgegrid'&&arg&&[2,3].includes(rest.length))return forgeGridStatus(arg,rest[0],rest[1],rest[2]?readForgeGridLogin(rest[2]):undefined);
   if(action==='import'&&arg&&rest.length===1)return importReportFile(arg,rest[0]);
-  throw Error('Usage: suite catalogue | scan <trusted-path> [vale] [ruff] [defluff] [dislop] | doctor | autopatch | forgegrid <https-origin> <cert.pem> <sha256> [private-login-file] | import <provider-id> <report.json>');
+  throw Error('Usage: suite catalogue | scan <trusted-path> [vale] [ruff] [defluff] [dislop] | doctor [--full] | autopatch | forgegrid <https-origin> <cert.pem> <sha256> [private-login-file] | import <provider-id> <report.json>');
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){try{const r=await main(process.argv.slice(2));console.log(JSON.stringify(r,null,2));if(r.results&&Object.values(r.results).some(v=>v.status==='error'))process.exitCode=2;}catch(e){console.error(e.message);process.exitCode=2;}}
